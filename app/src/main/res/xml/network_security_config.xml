@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  http は、開発者向けオプションがオンのときに、同じ Wi‑Fi の中の PC（プライベートの IPv4）からアドオンの一覧を取るためだけに使う。
+  どこへ http でつないでよいかは、コード（DevOptions.httpAllowed・AddonHost.openHttp）が 1 回ずつ確かめる。
+  取ったアドオンは署名を確かめるので、http でも書き換えられたものは入らない。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

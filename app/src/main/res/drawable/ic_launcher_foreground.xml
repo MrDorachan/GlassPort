@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ランチャーの前景：左上のメガネと右下のスマホを、点の流れでつなぐ（GlassPort のアイコン） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.8" android:scaleY="0.8">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3.8" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M27,29h7a4,4 0 0 1 4,4v3a4,4 0 0 1 -4,4h-7a4,4 0 0 1 -4,-4v-3a4,4 0 0 1 4,-4zM46,29h7a4,4 0 0 1 4,4v3a4,4 0 0 1 -4,4h-7a4,4 0 0 1 -4,-4v-3a4,4 0 0 1 4,-4zM38,33.5q2,-2 4,0M66,49h11a5,5 0 0 1 5,5v23a5,5 0 0 1 -5,5h-11a5,5 0 0 1 -5,-5v-23a5,5 0 0 1 5,-5z" />
+        <path android:fillColor="#8FE0D4" android:pathData="M40.4,49a2.6,2.6 0 1 0 5.2,0a2.6,2.6 0 1 0 -5.2,0zM43.4,57a2.6,2.6 0 1 0 5.2,0a2.6,2.6 0 1 0 -5.2,0zM48.4,63.5a2.6,2.6 0 1 0 5.2,0a2.6,2.6 0 1 0 -5.2,0zM54.4,66a2.6,2.6 0 1 0 5.2,0a2.6,2.6 0 1 0 -5.2,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M69.2,76h4.6a1.2,1.2 0 0 1 1.2,1.2v0.10000000000000009a1.2,1.2 0 0 1 -1.2,1.2h-4.6a1.2,1.2 0 0 1 -1.2,-1.2v-0.10000000000000009a1.2,1.2 0 0 1 1.2,-1.2z" />
+    </group>
+</vector>

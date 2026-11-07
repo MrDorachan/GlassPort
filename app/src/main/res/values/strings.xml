@@ -1,0 +1,179 @@
+<resources>
+    <!--
+      Wording rules: screens show only feature names, values and controls; explanations go to the manual (docs/manual.md, docs/manual.ja.md).
+      Buttons use the feature name. Notices say what is happening and what to do. Use the same word for the same thing everywhere.
+      Same content as values-ja/strings.xml, written as natural English (not a literal translation).
+    -->
+    <string name="app_name">GlassPort</string>
+
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="list_sep">", "</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_addons">Add-ons</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="intro_title">Bring your phone’s info to Even Hub plugin apps</string>
+    <string name="intro_1">Lets Even Hub plugin apps (apps that run on Even G2) read information from your phone. All information is exchanged only within this phone.</string>
+    <string name="intro_2">You install the features you need as “add-ons”.</string>
+    <string name="unofficial">This is an unofficial app, not affiliated with Even Realities. Even Realities, Even G2 and Even Hub are trademarks or registered trademarks of Even Realities.</string>
+    <string name="pick_title">Which Even Hub plugin apps will you use?</string>
+    <string name="pick_needs">Add-on needed: %s</string>
+    <string name="setup_title">Install add-ons</string>
+    <string name="pick_none">Choose at least one Even Hub plugin app.</string>
+    <string name="setup_none">There are no add-ons to install.</string>
+    <string name="st_wait">Waiting</string>
+    <string name="st_done">Installed</string>
+    <string name="st_failed">Couldn’t install</string>
+    <string name="done_title">You’re all set</string>
+    <string name="done_1">Open an Even Hub plugin app to see your phone’s info.</string>
+    <string name="btn_start">Get started</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_install">Install</string>
+    <string name="btn_to_home">Go to Home</string>
+    <string name="btn_skip">Skip</string>
+    <string name="btn_retry">Try again</string>
+    <string name="catalog_error_title">Couldn’t load the list of add-ons</string>
+    <string name="catalog_error_sub">Check that you’re connected to the internet, then try again.</string>
+
+    <string name="add_tile">Add</string>
+    <string name="home_empty">No add-ons yet.</string>
+    <string name="last_read">Read %d seconds ago</string>
+    <string name="last_read_never">Not read yet</string>
+    <string name="stopped_title">GlassPort is stopped</string>
+    <string name="stopped_sub">Even Hub plugin apps can’t read any information.</string>
+    <string name="open_settings">Open Settings</string>
+
+    <string name="perm_notif_title">“Notification access” is not allowed</string>
+    <string name="perm_notif_sub">This permission is needed to read the song that’s playing.</string>
+    <string name="btn_allow">Allow</string>
+    <string name="now_sending">Sending now</string>
+    <string name="nothing_sending">Nothing is being sent yet.</string>
+    <string name="can_do">What this add-on does</string>
+    <string name="used_by">Used by</string>
+    <string name="used_by_none">None</string>
+    <string name="for_devs">For developers</string>
+    <string name="manage_this">Manage this add-on</string>
+    <string name="state_failed">An error stopped this add-on</string>
+    <string name="btn_reload">Load again</string>
+    <string name="state_rejected">This add-on isn’t loaded</string>
+    <string name="state_rejected_sub">Its signature couldn’t be verified. Uninstall it, then install it again.</string>
+    <string name="state_revoked">This add-on was disabled by its publisher</string>
+    <string name="state_revoked_sub">Uninstall it.</string>
+    <string name="state_conflict">This add-on isn’t loaded</string>
+    <string name="state_conflict_sub">Another add-on uses the same URL. Turn off one of them.</string>
+    <string name="state_off">Off</string>
+
+    <string name="update_badge">Update available</string>
+    <string name="update_available">Version %s is available</string>
+    <string name="btn_update">Update</string>
+
+    <string name="installed_h">Installed add-ons</string>
+    <string name="mgr_empty">None yet.</string>
+    <string name="btn_add_addon">Add add-on</string>
+    <string name="btn_check_updates">Check for updates</string>
+    <string name="chk_none">Everything is up to date.</string>
+    <string name="chk_some">%d update(s) available.</string>
+    <string name="chk_failed">Couldn’t check for updates. Check that you’re connected to the internet.</string>
+    <string name="add_title">Add add-on</string>
+    <string name="official_h">Official add-ons</string>
+    <string name="installed_tag">Installed</string>
+    <string name="meta_official">Official</string>
+    <string name="meta_version">Version %s</string>
+    <string name="cat_meta">Version %1$s · %2$s · Permissions: %3$s</string>
+    <string name="size_kb">%d KB</string>
+    <string name="k_kind">Type</string>
+    <string name="k_publisher">Publisher</string>
+    <string name="k_version">Version</string>
+    <string name="k_perm">Permissions</string>
+    <string name="k_source">Source</string>
+    <string name="k_signer">Publisher key</string>
+    <string name="sig_official">%1$s (official signature)</string>
+    <string name="source_test">Test list of add-ons (bundled with this app)</string>
+    <string name="enable">Enabled</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="uninstall_q">Uninstall %s? Its settings will also be deleted.</string>
+
+    <string name="fetch_dl">Downloading</string>
+    <string name="fetch_check">Checking the signature</string>
+    <string name="sig_err_title">Couldn’t verify the signature</string>
+    <string name="sig_err_sub">The add-on doesn’t match its signature. It may have been modified, so it wasn’t installed.</string>
+    <string name="err_install_title">Couldn’t install the add-on</string>
+    <string name="err_hash_sub">The downloaded file doesn’t match the list of add-ons. It wasn’t installed.</string>
+    <string name="err_downgrade_sub">A newer version is already installed.</string>
+    <string name="err_backend_old_sub">This add-on needs a newer version of this app. Update this app first.</string>
+    <string name="err_signer_sub">The publisher or developer doesn’t match the installed add-on. To replace it, uninstall the installed add-on first.</string>
+    <string name="err_other_sub">The file couldn’t be saved. Try again.</string>
+
+    <string name="perm_notification_access">Notification access</string>
+    <string name="perm_package_names">App names</string>
+    <string name="perm_network">Internet</string>
+    <string name="perm_none">None</string>
+
+    <string name="form_no_file">None</string>
+    <string name="form_choose_file">Choose file</string>
+    <string name="form_remove_file">Remove</string>
+    <string name="copied">Copied</string>
+
+    <string name="srv_title">GlassPort</string>
+    <string name="srv_on">Running (127.0.0.1:%d)</string>
+    <string name="srv_off">Stopped</string>
+    <string name="srv_starting">Starting…</string>
+    <string name="key_title">Access key</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_regen">Reissue</string>
+    <string name="key_copied">Access key copied</string>
+    <string name="regen_q">If you reissue the access key, apps set up with the current key stop working. Reissue it?</string>
+    <string name="bat_title">Battery optimization</string>
+    <string name="bat_ok">Unrestricted</string>
+    <string name="bat_ng_title">Battery optimization is on</string>
+    <string name="bat_ng">Android may stop GlassPort when the screen is off. Set this app to “Unrestricted”.</string>
+    <string name="btn_bat">Open Settings</string>
+    <string name="replay">Welcome guide</string>
+
+    <string name="dev_title">Developer options</string>
+    <string name="dev_on">On</string>
+    <string name="dev_dlg_title">Turn on Developer options?</string>
+    <string name="dev_dlg_1">You’ll be able to install add-ons from other developers. Add-ons run on this phone as programs.</string>
+    <string name="dev_dlg_2">Only install add-ons from sources you trust.</string>
+    <string name="btn_turn_on">Turn on</string>
+    <string name="trusted_h">Trusted publishers</string>
+    <string name="trusted_none">No publishers registered.</string>
+    <string name="btn_remove">Remove</string>
+    <string name="remove_pub_q">Remove the publisher “%s”? Its add-ons will no longer be loaded.</string>
+    <string name="other_h">Add-ons from other developers</string>
+    <string name="ext_input">GitHub repository or URL</string>
+    <string name="btn_search">Search</string>
+    <string name="k_status">Status</string>
+    <string name="pub_registered">Registered</string>
+    <string name="pub_unregistered">Not registered</string>
+    <string name="reg_title">Register this publisher?</string>
+    <string name="reg_msg">%1$s\nPublic key SHA-256: %2$s\n\nAdd-ons run on this phone as programs. Check that this value matches the one the publisher has published before registering.</string>
+    <string name="btn_reg_install">Register and install</string>
+    <string name="reg_conflict">This publisher can’t be registered. Its key name is the same as another publisher’s.</string>
+    <string name="meta_other">Other developer (%s)</string>
+    <string name="state_devoff">This add-on isn’t loaded because Developer options are off</string>
+    <string name="about_title">About</string>
+    <string name="about_license">License</string>
+    <string name="about_license_v">MIT License</string>
+    <string name="about_license_full">Full license texts</string>
+    <string name="about_credit">GlassPort and TunePort include code based on TakeMotions Media Bridge (MIT License).</string>
+    <string name="access_title">Allow notification access</string>
+    <string name="access_why">GlassPort needs this to send the song that’s playing to Even Hub plugin apps. Android shows the song that’s playing only to apps with this permission. This Android permission covers all notifications.</string>
+    <string name="access_reads_h">What GlassPort reads</string>
+    <string name="access_reads">•  Title, artist and album\n•  Song length and playback position\n•  Player app</string>
+    <string name="access_dialog_h">About Android’s confirmation dialog</string>
+    <string name="access_dialog">It lists Read your notifications, Reply to messages and Change settings. That’s what Android allows with this permission. GlassPort uses only the song information. Its source code is public on GitHub.</string>
+    <string name="access_denied_h">If access is denied</string>
+    <string name="access_denied_sub">For apps installed from a file, Android denies this permission the first time.</string>
+    <string name="access_denied_steps">1.  Tap Open app info.\n2.  Tap ⋮ at the top right.\n3.  Tap Allow restricted settings.\n4.  Come back to this app, tap Open Settings, and turn on the switch.</string>
+    <string name="btn_app_info">Open app info</string>
+    <string name="btn_later">Later</string>
+    <string name="btn_access_back">Allow notification access</string>
+    <string name="done_wait_title">Not ready yet</string>
+    <string name="done_wait_sub">Until you allow it, the song that’s playing can’t be sent.</string>
+    <string name="notif_running">GlassPort is running</string>
+    <string name="notif_stop">Stop</string>
+    <string name="notif_channel_desc">Listening on %1$s</string>
+</resources>

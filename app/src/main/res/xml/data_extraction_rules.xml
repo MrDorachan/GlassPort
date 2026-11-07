@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- バックアップ・機種変更の引き継ぎ（Android 12 から）。次のものは外す：
+     - アドオンのファイル（files/addons/）：戻したときに、確かめていないファイルが読み込まれないように。
+       アドオンは、入れ直せば GitHub から取り直せる。
+     - アクセスキー（backend_prefs.xml）：端末の外に出さない。新しい端末では作り直す。
+     - 開発者向けオプション（dev_options.xml）と、信頼する提供元（files/catalog/publishers.json）、
+       ほかの開発者のアドオンを入れた一覧（addon_sources.xml）：新しい端末では、公開鍵を見て登録し直す。 -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="addons/" />
+        <exclude domain="file" path="addon-inbox/" />
+        <exclude domain="file" path="catalog/publishers.json" />
+        <exclude domain="sharedpref" path="backend_prefs.xml" />
+        <exclude domain="sharedpref" path="dev_options.xml" />
+        <exclude domain="sharedpref" path="addon_sources.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="addons/" />
+        <exclude domain="file" path="addon-inbox/" />
+        <exclude domain="file" path="catalog/publishers.json" />
+        <exclude domain="sharedpref" path="backend_prefs.xml" />
+        <exclude domain="sharedpref" path="dev_options.xml" />
+        <exclude domain="sharedpref" path="addon_sources.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,177 @@
+<resources>
+    <!--
+      文言の決まり：画面には機能の名前・値・操作の部品だけを出し、説明の文は出さない（使い方はマニュアル docs/manual.ja.md へ）。
+      ボタンは機能の名前で短く。知らせは、何が起きているかと、どうすればよいかだけ。同じものは、どの画面でも同じ言葉で呼ぶ。
+      です・ます。Android と同じ言葉（インストール・アップデート・権限・許可）を使う。
+    -->
+    <string name="back">戻る</string>
+    <string name="cancel">キャンセル</string>
+    <string name="ok">OK</string>
+    <string name="list_sep">、</string>
+    <string name="tab_home">ホーム</string>
+    <string name="tab_addons">アドオン管理</string>
+    <string name="tab_settings">設定</string>
+
+    <string name="intro_title">Even Hub のプラグインアプリに、スマホの情報を届けます</string>
+    <string name="intro_1">Even Hub のプラグインアプリ（Even G2 で動くアプリ）が、スマホの情報を読み取れるようにします。情報のやり取りは、このスマホの中だけで行います。</string>
+    <string name="intro_2">使う機能は「アドオン」としてインストールします。</string>
+    <string name="unofficial">非公式のアプリです。Even Realities とは関係ありません。Even Realities、Even G2、Even Hub は Even Realities の商標または登録商標です。</string>
+    <string name="pick_title">どの Even Hub のプラグインアプリで使いますか？</string>
+    <string name="pick_needs">必要なアドオン：%s</string>
+    <string name="setup_title">アドオンをインストールします</string>
+    <string name="pick_none">使う Even Hub のプラグインアプリを 1 つ以上選んでください。</string>
+    <string name="setup_none">インストールするアドオンはありません。</string>
+    <string name="st_wait">待機中</string>
+    <string name="st_done">インストール済み</string>
+    <string name="st_failed">インストールできませんでした</string>
+    <string name="done_title">準備ができました</string>
+    <string name="done_1">Even Hub のプラグインアプリを開くと、スマホの情報が表示されます。</string>
+    <string name="btn_start">はじめる</string>
+    <string name="btn_next">次へ</string>
+    <string name="btn_install">インストール</string>
+    <string name="btn_to_home">ホームへ</string>
+    <string name="btn_skip">スキップ</string>
+    <string name="btn_retry">もう一度試す</string>
+    <string name="catalog_error_title">アドオンの一覧を取得できませんでした</string>
+    <string name="catalog_error_sub">インターネットにつながっているか確かめてから、もう一度試してください。</string>
+
+    <string name="add_tile">追加</string>
+    <string name="home_empty">アドオンがありません。</string>
+    <string name="last_read">%d 秒前に読み取られました</string>
+    <string name="last_read_never">まだ読み取られていません</string>
+    <string name="stopped_title">GlassPort が停止しています</string>
+    <string name="stopped_sub">Even Hub のプラグインアプリから情報を読み取れません。</string>
+    <string name="open_settings">設定を開く</string>
+
+    <string name="perm_notif_title">「通知へのアクセス」が許可されていません</string>
+    <string name="perm_notif_sub">再生中の曲を読み取るには、この許可が必要です。</string>
+    <string name="btn_allow">許可する</string>
+    <string name="now_sending">いま送っている情報</string>
+    <string name="nothing_sending">まだ送っている情報はありません。</string>
+    <string name="can_do">このアドオンでできること</string>
+    <string name="used_by">使うアプリ</string>
+    <string name="used_by_none">なし</string>
+    <string name="for_devs">開発者向けの情報</string>
+    <string name="manage_this">このアドオンを管理</string>
+    <string name="state_failed">エラーのため、このアドオンを停止しました</string>
+    <string name="btn_reload">もう一度読み込む</string>
+    <string name="state_rejected">このアドオンを読み込んでいません</string>
+    <string name="state_rejected_sub">署名を確認できませんでした。アンインストールしてから、もう一度インストールしてください。</string>
+    <string name="state_revoked">このアドオンは提供元によって無効にされました</string>
+    <string name="state_revoked_sub">アンインストールしてください。</string>
+    <string name="state_conflict">このアドオンを読み込んでいません</string>
+    <string name="state_conflict_sub">ほかのアドオンと同じ URL を使っています。どちらかをオフにしてください。</string>
+    <string name="state_off">オフ</string>
+
+    <string name="update_badge">アップデートあり</string>
+    <string name="update_available">新しいバージョン %s があります</string>
+    <string name="btn_update">アップデート</string>
+
+    <string name="installed_h">インストール済みのアドオン</string>
+    <string name="mgr_empty">まだありません。</string>
+    <string name="btn_add_addon">アドオンを追加</string>
+    <string name="btn_check_updates">アップデートを確認</string>
+    <string name="chk_none">すべて最新です。</string>
+    <string name="chk_some">%d 件のアップデートがあります。</string>
+    <string name="chk_failed">アップデートを確認できませんでした。インターネットにつながっているか確かめてください。</string>
+    <string name="add_title">アドオンを追加</string>
+    <string name="official_h">公式のアドオン</string>
+    <string name="installed_tag">インストール済み</string>
+    <string name="meta_official">公式</string>
+    <string name="meta_version">バージョン %s</string>
+    <string name="cat_meta">バージョン %1$s · %2$s · 必要な権限：%3$s</string>
+    <string name="size_kb">%d KB</string>
+    <string name="k_kind">種類</string>
+    <string name="k_publisher">提供元</string>
+    <string name="k_version">バージョン</string>
+    <string name="k_perm">必要な権限</string>
+    <string name="k_source">取得元</string>
+    <string name="k_signer">提供元の公開鍵</string>
+    <string name="sig_official">%1$s（公式の署名）</string>
+    <string name="source_test">試験用のアドオンの一覧（このアプリに同梱）</string>
+    <string name="enable">有効にする</string>
+    <string name="uninstall">アンインストール</string>
+    <string name="uninstall_q">%s をアンインストールしますか？アドオンの設定も削除されます。</string>
+
+    <string name="fetch_dl">取得しています</string>
+    <string name="fetch_check">署名を確認しています</string>
+    <string name="sig_err_title">署名を確認できませんでした</string>
+    <string name="sig_err_sub">このアドオンは、署名と中身が一致しませんでした。書き換えられたおそれがあるため、インストールしませんでした。</string>
+    <string name="err_install_title">アドオンをインストールできませんでした</string>
+    <string name="err_hash_sub">取得したファイルが、アドオンの一覧の内容と一致しませんでした。インストールしませんでした。</string>
+    <string name="err_downgrade_sub">新しいバージョンがすでにインストールされています。</string>
+    <string name="err_backend_old_sub">このアドオンには、このアプリの新しいバージョンが必要です。先にこのアプリをアップデートしてください。</string>
+    <string name="err_signer_sub">インストール済みのアドオンと、提供元または開発者が違います。入れ替えるには、先にインストール済みのアドオンをアンインストールしてください。</string>
+    <string name="err_other_sub">ファイルを保存できませんでした。もう一度試してください。</string>
+
+    <string name="perm_notification_access">通知へのアクセス</string>
+    <string name="perm_package_names">アプリの名前</string>
+    <string name="perm_network">インターネット</string>
+    <string name="perm_none">なし</string>
+
+    <string name="form_no_file">なし</string>
+    <string name="form_choose_file">ファイルを選ぶ</string>
+    <string name="form_remove_file">外す</string>
+    <string name="copied">コピーしました</string>
+
+    <string name="srv_title">GlassPort</string>
+    <string name="srv_on">動作中（127.0.0.1:%d）</string>
+    <string name="srv_off">停止中</string>
+    <string name="srv_starting">起動しています</string>
+    <string name="key_title">アクセスキー</string>
+    <string name="btn_copy">コピー</string>
+    <string name="btn_regen">再発行</string>
+    <string name="key_copied">アクセスキーをコピーしました</string>
+    <string name="regen_q">アクセスキーを再発行すると、いまのアクセスキーを設定したアプリは使えなくなります。再発行しますか？</string>
+    <string name="bat_title">バッテリーの最適化</string>
+    <string name="bat_ok">制限なし</string>
+    <string name="bat_ng_title">バッテリーの最適化がオンです</string>
+    <string name="bat_ng">画面を消すと、Android が GlassPort を停止することがあります。このアプリを「制限なし」にしてください。</string>
+    <string name="btn_bat">設定を開く</string>
+    <string name="replay">最初の案内</string>
+
+    <string name="dev_title">開発者向けオプション</string>
+    <string name="dev_on">オン</string>
+    <string name="dev_dlg_title">開発者向けオプションをオンにしますか？</string>
+    <string name="dev_dlg_1">ほかの開発者のアドオンをインストールできるようになります。アドオンはこのスマホでプログラムとして動作します。</string>
+    <string name="dev_dlg_2">提供元は、必ず信頼できるところを選んでください。</string>
+    <string name="btn_turn_on">オンにする</string>
+    <string name="trusted_h">信頼する提供元</string>
+    <string name="trusted_none">登録している提供元はありません。</string>
+    <string name="btn_remove">削除</string>
+    <string name="remove_pub_q">提供元「%s」を削除しますか？この提供元のアドオンは読み込まなくなります。</string>
+    <string name="other_h">ほかの開発者のアドオン</string>
+    <string name="ext_input">GitHub のリポジトリまたは URL</string>
+    <string name="btn_search">検索</string>
+    <string name="k_status">状態</string>
+    <string name="pub_registered">登録済み</string>
+    <string name="pub_unregistered">未登録</string>
+    <string name="reg_title">提供元を登録しますか？</string>
+    <string name="reg_msg">%1$s\n公開鍵の SHA-256：%2$s\n\nアドオンはこのスマホでプログラムとして動作します。提供元が公開している値と同じか確かめてから登録してください。</string>
+    <string name="btn_reg_install">登録してインストール</string>
+    <string name="reg_conflict">この提供元は登録できません。鍵の名前が、ほかの提供元と同じです。</string>
+    <string name="meta_other">ほかの開発者（%s）</string>
+    <string name="state_devoff">開発者向けオプションがオフのため、このアドオンを読み込んでいません</string>
+    <string name="about_title">このアプリについて</string>
+    <string name="about_license">ライセンス</string>
+    <string name="about_license_v">MIT ライセンス</string>
+    <string name="about_license_full">ライセンスの全文</string>
+    <string name="about_credit">GlassPort と TunePort は、TakeMotions Media Bridge（MIT ライセンス）を元にしたコードを含みます。</string>
+    <string name="access_title">通知へのアクセスを許可します</string>
+    <string name="access_why">再生中の曲を Even Hub のプラグインアプリに送るために必要です。Android は、再生中の曲をこの許可があるアプリにだけ見せます。Android のこの許可は、通知の全体が対象です。</string>
+    <string name="access_reads_h">GlassPort が読むもの</string>
+    <string name="access_reads">•  曲名・アーティスト名・アルバム名\n•  曲の長さと再生位置\n•  再生アプリ名</string>
+    <string name="access_dialog_h">Android の確認のダイアログについて</string>
+    <string name="access_dialog">「通知の読み取り」「メールへの返信」「設定の変更」と出ます。この許可で Android が認める範囲です。GlassPort が使うのは、曲の情報だけです。ソースコードは GitHub で公開しています。</string>
+    <string name="access_denied_h">拒否されたときの手順</string>
+    <string name="access_denied_sub">ファイルからインストールしたアプリは、最初の 1 回、Android がこの許可を拒否します。</string>
+    <string name="access_denied_steps">1.  ［アプリ情報を開く］を押します。\n2.  右上の ⋮ を押します。\n3.  「制限付き設定を許可」を押します。\n4.  このアプリに戻り、［設定を開く］を押して、スイッチを押します。</string>
+    <string name="btn_app_info">アプリ情報を開く</string>
+    <string name="btn_later">あとで</string>
+    <string name="btn_access_back">通知へのアクセスを許可</string>
+    <string name="done_wait_title">まだ準備ができていません</string>
+    <string name="done_wait_sub">許可するまで、再生中の曲は送れません。</string>
+    <string name="notif_running">GlassPort 動作中</string>
+    <string name="notif_stop">停止</string>
+    <string name="notif_channel_desc">%1$s で待ち受け中</string>
+</resources>

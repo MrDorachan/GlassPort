@@ -1,0 +1,8 @@
+<resources>
+    <!-- 明るい配色だけ（枠の背景が明るい灰色で固定のため） -->
+    <style name="Base.Theme.EvenHubBackend" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+    </style>
+
+    <style name="Theme.EvenHubBackend" parent="Base.Theme.EvenHubBackend" />
+</resources>

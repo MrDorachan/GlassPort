@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- デバッグ版だけに足すもの（試験用）。公開する版には入らない -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 動いているアドオンの設定の操作を adb から呼ぶ（エミュレーターの中だけ） -->
+        <activity
+            android:name=".addon.DebugSubmitActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- PC から送ったアドオンを入れる（署名はふだんと同じく確かめる） -->
+        <activity
+            android:name=".addon.DebugAddonActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>

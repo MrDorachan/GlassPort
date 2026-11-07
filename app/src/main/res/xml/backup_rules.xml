@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- バックアップ（Android 11 まで）。data_extraction_rules.xml と同じものを外す -->
+<full-backup-content>
+    <exclude domain="file" path="addons/" />
+    <exclude domain="file" path="addon-inbox/" />
+    <exclude domain="file" path="catalog/publishers.json" />
+    <exclude domain="sharedpref" path="backend_prefs.xml" />
+    <exclude domain="sharedpref" path="dev_options.xml" />
+    <exclude domain="sharedpref" path="addon_sources.xml" />
+</full-backup-content>

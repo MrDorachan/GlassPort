@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "addons": [
+    {
+      "id": "tuneglance",
+      "name": {
+        "en": "TunePort",
+        "ja": "TunePort"
+      },
+      "summary": {
+        "en": "Sends the song playing to Tune Glance.",
+        "ja": "再生中の曲を、Tune Glance に送ります。"
+      },
+      "version": "1.0.0",
+      "versionCode": 1,
+      "url": "https://github.com/MrDorachan/GlassPort/releases/download/tuneglance-v1.0.0/tuneglance-1.0.0.addon",
+      "sha256": "761b35f2cb366454eca64492319dc7107f62c3e458e2f6c5b5ab5bfe05ce0939",
+      "size": 8605,
+      "developer": "mrdorachan",
+      "permissions": [
+        "notification-access",
+        "package-names"
+      ],
+      "minBackend": "1.0.0"
+    }
+  ],
+  "apps": [
+    {
+      "id": "tune-glance",
+      "name": "Tune Glance",
+      "summary": {
+        "en": "Shows the song playing and its lyrics on Even G2.",
+        "ja": "再生中の曲と歌詞を、Even G2 に表示するアプリです。"
+      },
+      "addons": [
+        "tuneglance"
+      ]
+    }
+  ]
+}

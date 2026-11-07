@@ -1,0 +1,25 @@
+
+# 署名鍵とパスワードはコミットしない
+*.iml
+*.jks
+*.keystore
+.DS_Store
+.cxx
+.externalNativeBuild
+.gradle
+/.idea
+/build
+/captures
+/dist
+/local.properties
+keystore.properties
+local.properties
+
+# アドオンの署名の道具：秘密鍵（暗号化してあってもコミットしない）とビルドの結果
+*.key.pem
+/addon-signing/build
+/addon-signing/*/build
+!/addon-signing/testkeys/*.key.pem
+
+# アドオンの署名の鍵（README の手順で作るもの）
+/keys/

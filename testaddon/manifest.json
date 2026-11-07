@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "type": "addon-manifest",
+  "id": "hello",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minBackend": "1.0.0",
+  "prefix": "/hello",
+  "entry": "io.github.mrdorachan.testaddon.HelloAddon",
+  "permissions": [],
+  "name": { "en": "Hello (test)", "ja": "Hello（試験用）" },
+  "summary": { "en": "A tiny add-on for testing the add-on loader.", "ja": "アドオンの読み込みを試すための小さなアドオンです。" }
+}

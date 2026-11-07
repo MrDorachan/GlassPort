@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "type": "addon-manifest",
+  "id": "example.hello",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minBackend": "1.0.0",
+  "prefixes": ["/x/example.hello"],
+  "entry": "example.hello.HelloAddon",
+  "permissions": [],
+  "name": { "en": "Hello (example)", "ja": "Hello（見本）" },
+  "summary": { "en": "Returns a small JSON. An example for making add-ons.", "ja": "小さな JSON を返します。アドオンの作り方の見本です。" }
+}

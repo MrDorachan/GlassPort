@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "type": "addon-manifest",
+  "id": "tuneglance",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minBackend": "1.0.0",
+  "prefixes": [
+    "/media"
+  ],
+  "entry": "io.github.mrdorachan.addon.tuneglance.TuneGlanceAddon",
+  "permissions": [
+    "notification-access",
+    "package-names"
+  ],
+  "name": {
+    "en": "TunePort",
+    "ja": "TunePort"
+  },
+  "summary": {
+    "en": "Sends the song playing to Tune Glance.",
+    "ja": "再生中の曲を、Tune Glance に送ります。"
+  }
+}

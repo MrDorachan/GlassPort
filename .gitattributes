@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+# 署名とアドオンのファイルは、1 バイトでも変わると署名が合わなくなるので、改行を変えない
+*.sig binary
+*.addon binary
+catalog/revoked.json -text

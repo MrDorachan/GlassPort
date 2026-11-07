@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "type": "revocation-list",
+  "seq": 1,
+  "issued": "2026-11-07",
+  "signedBy": "root-1",
+  "roots": [],
+  "certs": [],
+  "addons": []
+}
