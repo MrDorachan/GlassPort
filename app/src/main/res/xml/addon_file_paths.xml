@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- アドオンのファイルの置き場（files/addon-files/<id>）だけを、ほかのアプリで開けるようにする -->
+<paths>
+    <files-path name="addon" path="addon-files/" />
+</paths>

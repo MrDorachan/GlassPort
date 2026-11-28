@@ -84,7 +84,7 @@ Building needs Android SDK platform 36. Set the SDK location in `sdk.dir` in `lo
    - `id`: in the form `publisher.name`. Each dot-separated part starts with a lowercase letter, uses only lowercase letters, digits and hyphens (`-`), and is up to 32 characters. The whole `id` is up to 64 characters.
    - `prefixes`: exactly one, `/x/(id)`. Even Hub plugin apps read `http://127.0.0.1:8770/x/(id)/…`.
    - `entry`: the name of the class that implements `Addon`
-   - `permissions`: the permissions it uses (`network`, `notification-access`, `package-names`)
+   - `permissions`: the permissions it uses (`network`, `notification-access`, `package-names`, `files` (a private folder for the add-on’s own files that other add-ons and apps cannot read; `AddonHost.files`), `own-auth` (the add-on checks POST requests itself instead of GlassPort’s key; `Addon.checksOwnKey`), `pc` (hands the add-on’s files to the PC linked in Settings → PC link and receives items from it; `AddonHost.pc`))
 4. Respond to requests in `Addon.handle`. `request.path` holds what’s left after the prefix (`""` for `/x/myname.hello` and `/x/myname.hello/`, `"/a"` for `/x/myname.hello/a`). Returning `null` gives a 404.
 5. Run `./gradlew :samples:my-addon:packAddon`. The unsigned zip is created in `samples/my-addon/build/addon/`.
 6. Build the signing tool `addon-sign` and add it to PATH.

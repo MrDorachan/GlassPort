@@ -108,4 +108,19 @@ object AddonSources {
     fun set(ctx: Context, id: String, url: String?) {
         prefs(ctx).edit().apply { if (url == null) remove(id) else putString(id, url) }.apply()
     }
+
+    private const val LAST = "@last"
+
+    /** 前に使った目録の URL（最後に探した物を先頭に、重ねない） */
+    fun recentUrls(ctx: Context): List<String> {
+        val p = prefs(ctx)
+        val last = p.getString(LAST, null)
+        val fromAddons = p.all.filterKeys { it != LAST }.values.filterIsInstance<String>()
+        return (listOfNotNull(last) + fromAddons).filter { it.isNotBlank() }.distinct()
+    }
+
+    /** 最後に探した目録の URL を覚える */
+    fun setLast(ctx: Context, url: String) {
+        prefs(ctx).edit().putString(LAST, url).apply()
+    }
 }

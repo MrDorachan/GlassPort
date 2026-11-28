@@ -250,4 +250,4 @@ private fun verify(o: Map<String, String>) {
 }
 
 /** 本体が宣言する受け口（app の TrustStore.PERMISSIONS）。本体と合わせて直す */
-private val KNOWN_PERMISSIONS = setOf("notification-access", "package-names", "network")
+private val KNOWN_PERMISSIONS = setOf("notification-access", "package-names", "network", "files", "own-auth", "pc")

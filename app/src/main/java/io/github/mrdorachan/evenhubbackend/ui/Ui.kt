@@ -49,6 +49,12 @@ class Ui(val ctx: Context) {
         const val ASK_BORDER = 0xFFEAEEF5.toInt()
         const val ASK_TEXT = 0xFF1B2C47.toInt()
         const val TAG_BG = 0xFFE9EBEF.toInt()
+        /** 状態「動いている・済み」（札と知らせの帯） */
+        const val OK_BG = 0xFFEEF8F2.toInt()
+        const val OK_BORDER = 0xFF9FD3B4.toInt()
+        const val OK_TEXT = 0xFF17663A.toInt()
+        /** 状態「確認待ち」の札の枠（地と文字は ASK_BG・ASK_TEXT） */
+        const val WAIT_BORDER = 0xFFB9C4D6.toInt()
         const val TAG_TEXT = 0xFF3F4550.toInt()
         const val BADGE_BG = 0xFFEAEEF5.toInt()
         const val MONO_BG = 0xFFF2F3F5.toInt()

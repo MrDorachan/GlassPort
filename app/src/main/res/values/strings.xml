@@ -14,9 +14,9 @@
     <string name="tab_addons">Add-ons</string>
     <string name="tab_settings">Settings</string>
 
-    <string name="intro_title">Bring your phone’s info to Even Hub plugin apps</string>
-    <string name="intro_1">Lets Even Hub plugin apps (apps that run on Even G2) read information from your phone. All information is exchanged only within this phone.</string>
-    <string name="intro_2">You install the features you need as “add-ons”.</string>
+    <string name="intro_title">Welcome to GlassPort</string>
+    <string name="intro_1">GlassPort gives apps that run on Even G2 (Even Hub plugin apps) information from your phone, such as the song playing and the battery level. It all stays within this phone.</string>
+    <string name="intro_2">You add features as add-ons.</string>
     <string name="unofficial">This is an unofficial app, not affiliated with Even Realities. Even Realities, Even G2 and Even Hub are trademarks or registered trademarks of Even Realities.</string>
     <string name="pick_title">Which Even Hub plugin apps will you use?</string>
     <string name="pick_needs">Add-on needed: %s</string>
@@ -109,6 +109,8 @@
     <string name="perm_notification_access">Notification access</string>
     <string name="perm_package_names">App names</string>
     <string name="perm_network">Internet</string>
+    <string name="perm_files">A private folder for its files</string>
+    <string name="perm_own_auth">Allowing apps to connect</string>
     <string name="perm_none">None</string>
 
     <string name="form_no_file">None</string>
@@ -144,6 +146,8 @@
     <string name="remove_pub_q">Remove the publisher “%s”? Its add-ons will no longer be loaded.</string>
     <string name="other_h">Add-ons from other developers</string>
     <string name="ext_input">GitHub repository or URL</string>
+    <string name="ext_hint">e.g. http://192.168.1.10:8000/catalog.json</string>
+    <string name="ext_recent">Catalogs used before</string>
     <string name="btn_search">Search</string>
     <string name="k_status">Status</string>
     <string name="pub_registered">Registered</string>
@@ -176,4 +180,42 @@
     <string name="notif_running">GlassPort is running</string>
     <string name="notif_stop">Stop</string>
     <string name="notif_channel_desc">Listening on %1$s</string>
+    <!-- アドオンの面の時刻（本体がそろえる） -->
+    <string name="time_now">Just now</string>
+    <string name="time_min_ago">%1$d min ago</string>
+    <string name="time_hour_ago">%1$d hr ago</string>
+    <string name="time_yesterday">Yesterday %1$s</string>
+    <string name="time_date">%1$d/%2$d %3$s</string>
+    <string name="time_date_year">%2$d/%3$d/%1$d</string>
+    <string name="time_labeled">%1$s: %2$s</string>
+    <string name="new_mark">New</string>
+    <string name="perm_pc">PC link</string>
+    <string name="pc_title">PC link</string>
+    <string name="pc_not_linked">Not linked</string>
+    <string name="pc_intro">Link with GlassPort PC Bridge on your PC to receive add-on files on the PC.</string>
+    <string name="pc_btn_link">Link with PC</string>
+    <string name="pc_code_label">6-digit number shown in PC Bridge</string>
+    <string name="pc_btn_ok">Link</string>
+    <string name="pc_linking">Looking for the PC on this Wi‑Fi</string>
+    <string name="pc_err_code">Enter the 6-digit number.</string>
+    <string name="pc_err_not_found">PC Bridge wasn’t found on this Wi‑Fi. Start GlassPort PC Bridge on your PC.</string>
+    <string name="pc_err_wrong">The number is wrong.</string>
+    <string name="pc_err_no_code">Click Add phone in PC Bridge to show a number.</string>
+    <string name="pc_err_failed">Couldn’t link.</string>
+    <string name="pc_removed">The link was removed in PC Bridge. Link again.</string>
+    <string name="pc_k_name">PC name</string>
+    <string name="pc_k_last">Last contact</string>
+    <string name="pc_never">Not yet</string>
+    <string name="pc_away">Exchanges files when on the same Wi‑Fi as the PC</string>
+    <string name="pc_failing">Can’t reach the PC. Check that GlassPort PC Bridge is running.</string>
+    <string name="pc_addons_h">Add-ons</string>
+    <string name="pc_k_taken">Recordings received by the PC</string>
+    <string name="pc_count">%1$d</string>
+    <string name="pc_k_received">Last received</string>
+    <string name="pc_k_keep">Delete after the PC receives them</string>
+    <string name="pc_keep_now">Right away</string>
+    <string name="pc_keep_7d">After 7 days</string>
+    <string name="pc_keep_never">Never</string>
+    <string name="pc_unlink">Unlink</string>
+    <string name="pc_unlink_q">Unlink “%1$s”? Files the PC hasn’t received stay on this phone.</string>
 </resources>

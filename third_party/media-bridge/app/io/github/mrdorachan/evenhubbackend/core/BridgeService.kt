@@ -69,6 +69,8 @@ class BridgeService : Service() {
         AddonRegistry.reload(applicationContext)
         return try {
             server = BridgeHttpServer(applicationContext, PORT).apply { start() }
+            // PC 連携：同じ Wi‑Fi のあいだ PC ブリッジに待ち受けの接続を張る（GlassPort の追加）
+            io.github.mrdorachan.evenhubbackend.pc.PcConnection.start(applicationContext)
             true
         } catch (e: Exception) {
             Log.e(TAG, "cannot bind port $PORT", e)
@@ -80,6 +82,7 @@ class BridgeService : Service() {
     private fun stopEverything() {
         server?.stop()
         server = null
+        io.github.mrdorachan.evenhubbackend.pc.PcConnection.stop()
         isRunning = false
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()

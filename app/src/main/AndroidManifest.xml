@@ -82,6 +82,17 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- アドオンのファイルの置き場のファイルを、ほかのアプリ（プレーヤーなど）で開くため（読むことだけを一時的に許す） -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.addonfiles"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/addon_file_paths" />
+        </provider>
     </application>
 
 </manifest>

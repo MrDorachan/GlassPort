@@ -95,6 +95,8 @@ object AddonRegistry {
             TrustStore.load(ctx) // 前に受けた失効の一覧（止めたアドオンを読み込まないため）
             trustLoaded = true
         }
+        // PC 連携の受け手は、読み込み直すアドオンが登録し直す
+        io.github.mrdorachan.evenhubbackend.pc.PcOffers.clearHandlers()
         entries?.forEach { e ->
             try {
                 e.addon?.onUnload()

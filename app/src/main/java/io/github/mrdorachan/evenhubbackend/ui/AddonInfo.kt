@@ -46,6 +46,21 @@ class AddonInfo(
         null
     }
 
+    /**
+     * あとから SDK に足した呼び出し（[Addon.sections] など）。その前の SDK で作ったアドオンは
+     * 実装を持たないことがあるので、無いときはエラーにせず null を返す。
+     */
+    fun <T> optional(f: () -> T?): T? = try {
+        f()
+    } catch (e: AbstractMethodError) {
+        null
+    } catch (e: NoSuchMethodError) {
+        null
+    } catch (t: Throwable) {
+        entry?.let { AddonRegistry.fail(it, t) }
+        null
+    }
+
     fun signer(ctx: Context): String? {
         val root = entry?.root ?: return null
         val fp = Crypto.displayFingerprint(root.fingerprint).split(" ")

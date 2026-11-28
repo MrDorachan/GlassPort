@@ -84,7 +84,7 @@ Even Hub のプラグインアプリ Tune Glance で、再生中の曲を表示�
    - `id`：`提供元.名前` の形。点で区切ったそれぞれの部分は、英小文字で始まり、英小文字・数字・ハイフン（`-`）だけで、32 文字までです。全体は 64 文字までです。
    - `prefixes`：`/x/（id）` の 1 つだけ。Even Hub のプラグインアプリは `http://127.0.0.1:8770/x/（id）/…` を読み取ります。
    - `entry`：`Addon` を実装したクラスの名前
-   - `permissions`：使う権限（`network`・`notification-access`・`package-names`）
+   - `permissions`：使う権限（`network`・`notification-access`・`package-names`・`files`（そのアドオン専用のファイルの置き場。ほかのアドオンとアプリからは読めない。`AddonHost.files`）・`own-auth`（POST の確かめを、GlassPort の鍵ではなくアドオン自身が行う。`Addon.checksOwnKey`）・`pc`（設定の「PC 連携」で連携した PC に、アドオンのファイルを渡す・PC から届いた物を受け取る。`AddonHost.pc`））
 4. `Addon` の `handle` で、リクエストに応答します。`request.path` には `prefixes` を除いた残りが入ります（`/x/myname.hello` と `/x/myname.hello/` は `""`、`/x/myname.hello/a` は `"/a"`）。`null` を返すと 404 になります。
 5. `./gradlew :samples:my-addon:packAddon` を実行します。署名前の zip が `samples/my-addon/build/addon/` にできます。
 6. 署名ツール `addon-sign` をビルドし、PATH に足します。

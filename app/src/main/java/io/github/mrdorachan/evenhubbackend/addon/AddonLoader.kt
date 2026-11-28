@@ -100,6 +100,14 @@ internal class HostImpl(
 
     override val backendVersion: String = backendVersion(ctx)
 
+    override val features: Set<String> = setOf(
+        io.github.mrdorachan.evenhubbackend.addon.sdk.AddonFeatures.SECTIONS,
+        io.github.mrdorachan.evenhubbackend.addon.sdk.AddonFeatures.FILES,
+        io.github.mrdorachan.evenhubbackend.addon.sdk.AddonFeatures.OWN_AUTH,
+        io.github.mrdorachan.evenhubbackend.addon.sdk.AddonFeatures.PC,
+        io.github.mrdorachan.evenhubbackend.addon.sdk.AddonFeatures.FILES_OPEN,
+    )
+
     override val language: String
         get() = if (java.util.Locale.getDefault().language == "ja") "ja" else "en"
 
@@ -151,6 +159,12 @@ internal class HostImpl(
     override fun log(message: String) {
         Log.i("Addon:$addonId", message)
     }
+
+    override val files: io.github.mrdorachan.evenhubbackend.addon.sdk.AddonFiles
+        get() = need("files").let { FilesPort(ctx, addonId) }
+
+    override val pc: io.github.mrdorachan.evenhubbackend.addon.sdk.AddonPc
+        get() = need("pc").let { PcPort(ctx, addonId) }
 
     companion object {
         fun prefsName(id: String) = "addon.$id"

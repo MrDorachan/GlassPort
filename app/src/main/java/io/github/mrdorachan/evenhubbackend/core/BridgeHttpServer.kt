@@ -115,7 +115,11 @@ class BridgeHttpServer(private val appContext: Context, port: Int) :
         }
         val path = route.path
         val needsToken = try {
-            session.method != Method.GET || addon.requiresToken(route.prefix, path)
+            val wants = session.method != Method.GET || addon.requiresToken(route.prefix, path)
+            // own-auth のアドオンが「自分で鍵を確かめる」と言った要求は、アクセスキーを求めない
+            val ownKey = wants && "own-auth" in entry.manifest?.permissions.orEmpty() &&
+                addon.checksOwnKey(session.method.name, route.prefix, path)
+            wants && !ownKey
         } catch (e: Throwable) {
             return addonFailed(entry, e)
         }

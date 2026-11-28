@@ -40,7 +40,7 @@ object TrustStore {
      * 本体が前もって宣言している受け口（アドオンの `permissions` はこの中からだけ選べる）。
      * addon-signing の addon-sign（verify）の一覧と合わせる。
      */
-    val PERMISSIONS = setOf("notification-access", "package-names", "network")
+    val PERMISSIONS = setOf("notification-access", "package-names", "network", "files", "own-auth", "pc")
 
     /** 失効の一覧（[CatalogClient] が取り、署名を確かめたもの。止めたものは取り消さない） */
     @Volatile

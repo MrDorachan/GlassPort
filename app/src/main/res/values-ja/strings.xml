@@ -12,9 +12,9 @@
     <string name="tab_addons">アドオン管理</string>
     <string name="tab_settings">設定</string>
 
-    <string name="intro_title">Even Hub のプラグインアプリに、スマホの情報を届けます</string>
-    <string name="intro_1">Even Hub のプラグインアプリ（Even G2 で動くアプリ）が、スマホの情報を読み取れるようにします。情報のやり取りは、このスマホの中だけで行います。</string>
-    <string name="intro_2">使う機能は「アドオン」としてインストールします。</string>
+    <string name="intro_title">GlassPort へようこそ</string>
+    <string name="intro_1">Even G2 で動くアプリ（Even Hub のプラグインアプリ）に、再生中の曲や電池の残量などのスマホの情報を渡します。やり取りは、このスマホの中だけです。</string>
+    <string name="intro_2">使う機能は、アドオンとして追加します。</string>
     <string name="unofficial">非公式のアプリです。Even Realities とは関係ありません。Even Realities、Even G2、Even Hub は Even Realities の商標または登録商標です。</string>
     <string name="pick_title">どの Even Hub のプラグインアプリで使いますか？</string>
     <string name="pick_needs">必要なアドオン：%s</string>
@@ -107,6 +107,8 @@
     <string name="perm_notification_access">通知へのアクセス</string>
     <string name="perm_package_names">アプリの名前</string>
     <string name="perm_network">インターネット</string>
+    <string name="perm_files">アドオン専用のファイルの置き場</string>
+    <string name="perm_own_auth">アプリとの接続の許可</string>
     <string name="perm_none">なし</string>
 
     <string name="form_no_file">なし</string>
@@ -142,6 +144,8 @@
     <string name="remove_pub_q">提供元「%s」を削除しますか？この提供元のアドオンは読み込まなくなります。</string>
     <string name="other_h">ほかの開発者のアドオン</string>
     <string name="ext_input">GitHub のリポジトリまたは URL</string>
+    <string name="ext_hint">例：http://192.168.1.10:8000/catalog.json</string>
+    <string name="ext_recent">前に使った目録</string>
     <string name="btn_search">検索</string>
     <string name="k_status">状態</string>
     <string name="pub_registered">登録済み</string>
@@ -174,4 +178,42 @@
     <string name="notif_running">GlassPort 動作中</string>
     <string name="notif_stop">停止</string>
     <string name="notif_channel_desc">%1$s で待ち受け中</string>
+    <!-- アドオンの面の時刻（本体がそろえる） -->
+    <string name="time_now">たった今</string>
+    <string name="time_min_ago">%1$d 分前</string>
+    <string name="time_hour_ago">%1$d 時間前</string>
+    <string name="time_yesterday">昨日 %1$s</string>
+    <string name="time_date">%1$d/%2$d %3$s</string>
+    <string name="time_date_year">%1$d/%2$d/%3$d</string>
+    <string name="time_labeled">%1$s：%2$s</string>
+    <string name="new_mark">新しい</string>
+    <string name="perm_pc">PC 連携</string>
+    <string name="pc_title">PC 連携</string>
+    <string name="pc_not_linked">連携していません</string>
+    <string name="pc_intro">PC の GlassPort PC ブリッジと連携すると、アドオンのファイルを PC で受け取れます。</string>
+    <string name="pc_btn_link">PC と連携する</string>
+    <string name="pc_code_label">PC ブリッジに出ている 6 桁の番号</string>
+    <string name="pc_btn_ok">連携する</string>
+    <string name="pc_linking">同じ Wi‑Fi の PC を探しています</string>
+    <string name="pc_err_code">6 桁の番号を入力してください。</string>
+    <string name="pc_err_not_found">同じ Wi‑Fi に PC ブリッジが見つかりません。PC で GlassPort PC ブリッジを起動してください。</string>
+    <string name="pc_err_wrong">番号が違います。</string>
+    <string name="pc_err_no_code">PC ブリッジで［スマホを追加］を押して、番号を出してください。</string>
+    <string name="pc_err_failed">連携できませんでした。</string>
+    <string name="pc_removed">PC ブリッジで連携が解除されました。もう一度連携してください。</string>
+    <string name="pc_k_name">PC の名前</string>
+    <string name="pc_k_last">最後にやり取りした日時</string>
+    <string name="pc_never">まだありません</string>
+    <string name="pc_away">PC と同じ Wi‑Fi のときにやり取りします</string>
+    <string name="pc_failing">PC とやり取りできません。PC で GlassPort PC ブリッジが動いているか確かめてください。</string>
+    <string name="pc_addons_h">アドオン</string>
+    <string name="pc_k_taken">PC が受け取った録音</string>
+    <string name="pc_count">%1$d 件</string>
+    <string name="pc_k_received">最後に受け取った日時</string>
+    <string name="pc_k_keep">PC が受け取ったあとに消す時期</string>
+    <string name="pc_keep_now">すぐ消す</string>
+    <string name="pc_keep_7d">7 日あとに消す</string>
+    <string name="pc_keep_never">消さない</string>
+    <string name="pc_unlink">連携を解除する</string>
+    <string name="pc_unlink_q">「%1$s」との連携を解除しますか？PC が受け取っていないファイルは、スマホに残ります。</string>
 </resources>
