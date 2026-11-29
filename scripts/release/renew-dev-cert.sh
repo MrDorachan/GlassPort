@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # 開発者の証明書（addon-dev-cert）を作り直す。公式のアドオンを足したときと、期限が 2 か月を切ったときに使う。
 #   KEYS=<鍵のフォルダ> bash scripts/release/renew-dev-cert.sh
-# 入れるアドオンの id は、公式のアドオン（ADDONS、build-release.sh と同じ既定）。前の証明書は <鍵のフォルダ>/addon-dev-cert.bak-<日付> に残す。
+# 入れるアドオンの id は ADDONS（build-release.sh の ADDONS より多くてよい）。前の証明書は <鍵のフォルダ>/addon-dev-cert.bak-<日付> に残す。
 # パスワード B を聞かれる（環境変数 ADDON_PW があれば聞かない）。
 set -e
 cd "$(dirname "$0")/../.."
 K=${KEYS:?鍵のフォルダを KEYS で指定してください}
-ADDONS=${ADDONS:-"tuneglance"}
+ADDONS=${ADDONS:-"tuneglance tapeport keyport"}
 S=addon-signing/cli/build/install/addon-sign/bin/addon-sign
 ./gradlew --no-daemon -q -p addon-signing :cli:installDist
 if [ -z "$ADDON_PW" ]; then read -r -s -p "パスワード B（アドオンの鍵）：" ADDON_PW; echo; fi

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # リリース物を作る：アプリ（release と検証用の rc）、署名した公式のアドオン（新しい版のものだけ）、公式の一覧（catalog/）、検証用の一覧（rc-catalog）。
 #   KEYS=<鍵のフォルダ> bash scripts/release/build-release.sh
+# rc をスマホで試すときは RC_CATALOG_URL=http://<PC の LAN の IP>:8000/ も付ける（rc が検証用の一覧を読む場所。既定は 10.0.2.2）。
 # 途中で、アドオンの鍵のパスワード（パスワード B）を聞かれる（環境変数 ADDON_PW があれば聞かない）。鍵の作り方は make-keys.sh。
 # 出力：build/release/<バージョン>/（Releases に上げる APK・.addon・ライセンスのファイル）、
 #       build/release/<バージョン>/rc/（検証用の rc の APK と rc-catalog。上げない）と、リポジトリの catalog/（GitHub に置く公式の一覧）。
@@ -11,14 +12,18 @@ S=addon-signing/cli/build/install/addon-sign/bin/addon-sign
 [ -f keystore.properties ] || { echo "keystore.properties がありません。先に scripts/release/make-keys.sh を動かしてください"; exit 1; }
 VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
 # 公式のアドオン（catalog に載せるもの）。版が catalog/catalog.json と同じものは、上げ済みのものをそのまま使う（署名し直さない）
-ADDONS=${ADDONS:-"tuneglance"}
+ADDONS=${ADDONS:-"tuneglance tapeport"}
 OUT=build/release/$VER
 REPO=MrDorachan/GlassPort
 
 echo "== ビルド（GlassPort $VER、アドオン：$ADDONS） =="
 TASKS=""
 for a in $ADDONS; do TASKS="$TASKS :addons:$a:packAddon"; done
-./gradlew --no-daemon -q clean assembleRelease assembleRc $TASKS 2>&1 | grep -v '^w:' | tail -20
+# ビルドが失敗したら止める（パイプの後ろの grep・tail の終了コードで見逃さない）
+BUILDLOG=$(mktemp)
+./gradlew --no-daemon -q clean assembleRelease assembleRc ${RC_CATALOG_URL:+-PrcCatalogUrl=$RC_CATALOG_URL} $TASKS > "$BUILDLOG" 2>&1 \
+  || { grep -v '^w:' "$BUILDLOG" | tail -30; echo "ビルドが失敗しました"; exit 1; }
+grep -v '^w:' "$BUILDLOG" | tail -20 || true
 ./gradlew --no-daemon -q -p addon-signing :cli:installDist
 
 RC=$OUT/rc
@@ -88,9 +93,14 @@ for i in ids:
         assert hashlib.sha256(d).hexdigest() == e["sha256"], f"{name} の SHA-256 が一覧と違う"
         rc_entries.append(dict(e, url=name))
     entries.append(e)
-apps = [{"id": "tune-glance", "name": "Tune Glance",
+all_apps = [{"id": "tune-glance", "name": "Tune Glance",
          "summary": {"en": "Shows the song playing and its lyrics on Even G2.", "ja": "再生中の曲と歌詞を、Even G2 に表示するアプリです。"},
-         "addons": ["tuneglance"]}]
+         "addons": ["tuneglance"]},
+        {"id": "pocket-tape", "name": "Pocket Tape",
+         "summary": {"en": "Records with the Even G2 microphone and saves the recordings on this phone.", "ja": "Even G2 のマイクで録音し、このスマホに保存するアプリです。"},
+         "addons": ["tapeport"]}]
+# 載せるアドオン（ADDONS）がそろっているアプリだけを載せる
+apps = [a for a in all_apps if all(x in ids for x in a["addons"])]
 def write(path, es):
     json.dump({"schema": 1, "addons": es, "apps": apps}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 write("catalog/catalog.json", entries)

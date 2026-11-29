@@ -4,7 +4,7 @@
   "developer": "test",
   "name": "Test developer",
   "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdZJbykRDTnhb6DNj1m06WpVLWICnVIFsFXSkl05LPHhdpM4eH/3RXMDgTojAsk/8iLu22RslX9omVsfPY3W4PA==",
-  "addons": ["hello", "tuneglance", "relay"],
+  "addons": ["hello", "tuneglance", "relay", "tapeport", "keyport"],
   "notBefore": "2026-01-01",
   "notAfter": "2125-12-08",
   "issuedBy": "test-root"

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "type": "addon-manifest",
+  "id": "tapeport",
+  "version": "1.0.1",
+  "versionCode": 2,
+  "minBackend": "1.1.0",
+  "prefixes": [
+    "/tapeport"
+  ],
+  "entry": "io.github.mrdorachan.addon.tapeport.TapePortAddon",
+  "permissions": [
+    "files",
+    "own-auth",
+    "pc"
+  ],
+  "name": {
+    "en": "TapePort",
+    "ja": "TapePort"
+  },
+  "summary": {
+    "en": "Saves Pocket Tape recordings on this phone.",
+    "ja": "Pocket Tape の録音をこのスマホに保存します。"
+  }
+}

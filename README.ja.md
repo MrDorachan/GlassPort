@@ -24,8 +24,15 @@ flowchart LR
 
 ## インストール
 
-1. スマホで [Releases](https://github.com/MrDorachan/GlassPort/releases) から `GlassPort-（バージョン）.apk` をダウンロードし、インストールします。初めてのときは、Android が「不明なアプリのインストール」の許可を求めます。ダウンロードに使ったアプリ（ブラウザなど）に許可します。
-2. GlassPort を開き、最初の案内に沿って、使う Even Hub のプラグインアプリを選びます。必要なアドオンがインストールされます。
+1. スマホで [最新の GlassPort](https://github.com/MrDorachan/GlassPort/releases/latest) のページを開きます。
+2. ページの下の「Assets」にある `GlassPort-（バージョン）.apk` を押して、ダウンロードします。
+3. Chrome が「有害なファイルの可能性があります」と表示したら、［ダウンロードを続行］を押します。
+4. ダウンロードした `GlassPort-（バージョン）.apk` を開きます（ダウンロードの通知か、ファイルのアプリの「ダウンロード」から）。
+5. 「不明なアプリのインストール」の許可を求められたら、［設定］を押します。
+6. 「この提供元のアプリを許可」をオンにします。許可する相手は、表示されたアプリ（ブラウザ、ダウンロード マネージャー、ファイルのアプリのどれか）です。
+7. 戻るボタンで前の画面に戻ります。インストールの画面が出ていないときは、もう一度 `GlassPort-（バージョン）.apk` を開きます。
+8. ［インストール］を押します。
+9. GlassPort を開き、最初の案内に沿って、使う Even Hub のプラグインアプリを選びます。必要なアドオンがインストールされます。
 
 画面ごとの使い方は [マニュアル](docs/manual.ja.md) にあります。
 
@@ -51,6 +58,28 @@ Even Hub のプラグインアプリ Tune Glance で、再生中の曲を表示�
 
 - 必要な権限：通知へのアクセス（Android は、この権限を許可したアプリにだけ再生中の曲を見せます）、アプリの名前（再生アプリ名の表示に使います）。
 - `/media` は [TakeMotions Media Bridge](https://github.com/r-tkbyc/takemotions-media-bridge) と同じ形の JSON を返します。Tune Glance は Media Bridge でも使えます。TunePort は Media Bridge のコードに手を加えたものなので、別の名前にしています。
+
+### TapePort
+
+Even Hub のプラグインアプリ Pocket Tape で、Even G2 のマイクの録音をこのスマホに保存するためのアドオンです。Android 10 以上で使えます。Pocket Tape から受け取った音を Opus（24kbps、1 時間で約 11MB）のファイルにして保存します。録音の一覧・再生・名前と ★・削除は Pocket Tape のスマホの画面で、保存の状態の確認・録音の一覧・削除は GlassPort の TapePort の画面で行います。GlassPort の［設定］→［PC 連携］で PC と連携しているときは、保存した録音を PC が受け取ります。
+
+TapePort の URL は、GlassPort のアクセスキーなしで使えます。受けるのは、Even アプリの中のプラグインアプリ（Pocket Tape など。Origin が `http://127.0.0.1:<ポート>` か `http://localhost:<ポート>`）と、このスマホのブラウザでないアプリ（Origin も `Sec-Fetch-Site` も付けない要求）からの要求です。
+
+| URL | 内容 |
+| --- | --- |
+| `GET http://127.0.0.1:8770/tapeport/status` | 録音できるか、録音中か、録音中の長さ、スマホの空き |
+| `POST http://127.0.0.1:8770/tapeport/start` | 新しい録音を始める。録音の `id` を返す（下の URL の `<id>` に使う） |
+| `POST http://127.0.0.1:8770/tapeport/audio?id=<id>` | 録音に音（16kHz・16bit・モノラル）を足す |
+| `POST http://127.0.0.1:8770/tapeport/stop?id=<id>` | 録音を止めて保存する |
+| `GET http://127.0.0.1:8770/tapeport/list` | 録音の一覧（日時・長さ・大きさ・名前・★・PC が受け取ったか）と、PC へ送ってスマホから消した録音の記録 |
+| `GET http://127.0.0.1:8770/tapeport/file?id=<id>` | 録音のファイル（Ogg Opus）。`Range` を付けると 1MB ずつ返す（再生とシークは `<audio>` にこの URL を渡す）。`Range` の無い要求で丸ごと返すのは 8MB まで |
+| `POST http://127.0.0.1:8770/tapeport/meta?id=<id>` | 録音の名前と ★ を変える |
+| `POST http://127.0.0.1:8770/tapeport/delete?id=<id>` | 録音をスマホから削除する |
+| `POST http://127.0.0.1:8770/tapeport/forget?id=<id>` | PC へ送った録音の記録を一覧から消す |
+
+- 必要な権限：アドオン専用のファイルの置き場（録音の保存）、アプリとの接続の許可（上の相手からの要求を、アクセスキーなしで受ける）、PC 連携（録音を PC に渡す）。
+- 1 つの録音は 12 時間まで。録音中にスマホの空きが 32MB より少なくなったときは、受けた音までを保存して録音を止めます。
+- ★ を付けた録音は、PC が受け取ったあともスマホに残ります。★ の無い録音は、［設定］→［PC 連携］の「PC が受け取ったあとに消す時期」に従ってスマホから消えます。
 
 ## 自分のアドオンを作る
 
@@ -168,7 +197,7 @@ Even Hub のプラグインアプリ Tune Glance で、再生中の曲を表示�
 | `GET /health` | 不要 | GlassPort のバージョン（`version`）、受け持っている URL の名前（`modules`。TunePort があれば `["media","device"]`）、通知へのアクセスが許可されているか（`mediaAccess`）。Media Bridge と同じ項目も返します。`modules` に出るのは本体と公式のアドオンだけです |
 | `GET /addons` | 必要 | インストールしているアドオンの一覧 |
 
-- `GET /addons` と、GET 以外のリクエストには、設定の画面の「アクセスキー」を `X-Backend-Token` ヘッダーに付けます。
+- `GET /addons` と、GET 以外のリクエストには、設定の画面の「アクセスキー」を `X-Backend-Token` ヘッダーに付けます（権限 `own-auth` のアドオンの URL は、アドオンが受け方を決めます。TapePort はアクセスキーなしで受けます）。
 - debug ビルドは、試験用に公開している鍵ペア（`addon-signing/testkeys/`）で署名したアドオンも読み込みます。エミュレーターでの試験は `scripts/addon-test/` にあります。
 
 </details>

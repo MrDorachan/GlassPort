@@ -52,13 +52,26 @@ android {
                 "proguard-rules.pro"
             )
         }
-        // 公開の前の検証用：release と同じ中身と署名で、公式の一覧だけをエミュレーターから見た PC（10.0.2.2:8000）から読む（src/rc の BuildTrust）
+        // 公開の前の検証用：release と同じ中身と署名で、公式の一覧だけを PC から読む（src/rc の BuildTrust）
+        // 読む場所の既定はエミュレーターから見た PC（http://10.0.2.2:8000/）。スマホで試すときは、ビルドのときに
+        // -PrcCatalogUrl=http://<PC の LAN の IP>:8000/ で PC の LAN の IP にする（http、LAN の IP の数字、末尾は /）。
         // パッケージ名は別（.rc）にして、release 版と並べてインストールできるようにする
         create("rc") {
             initWith(getByName("release"))
             applicationIdSuffix = ".rc"
             matchingFallbacks += listOf("release")
+            val rcCatalogUrl = (project.findProperty("rcCatalogUrl") as String?) ?: "http://10.0.2.2:8000/"
+            val rcIp = Regex("^http://(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})(:\\d{1,5})?/$").matchEntire(rcCatalogUrl)
+                ?.groupValues?.drop(1)?.take(4)?.map { it.toInt() }
+            require(rcIp != null && rcIp.all { it in 0..255 } &&
+                (rcIp[0] == 10 || (rcIp[0] == 172 && rcIp[1] in 16..31) || (rcIp[0] == 192 && rcIp[1] == 168))) {
+                "rcCatalogUrl は http://<LAN の IP（10.x・172.16〜31.x・192.168.x）>:<ポート>/ の形で指定してください：$rcCatalogUrl"
+            }
+            buildConfigField("String", "RC_CATALOG_URL", "\"$rcCatalogUrl\"")
         }
+    }
+    buildFeatures {
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

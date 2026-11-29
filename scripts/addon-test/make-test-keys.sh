@@ -17,5 +17,5 @@ printf '%s\n%s\n' "$PW" "$PW" | "$S" keygen --out "$K/test-root"
 printf '%s\n%s\n' "$PW" "$PW" | "$S" keygen --out "$K/test-dev"
 printf '%s\n' "$PW" | "$S" cert --root-key "$K/test-root.key.pem" --root-id test-root \
   --dev-pub "$K/test-dev.pub" --developer test --name "Test developer" \
-  --addons hello,tuneglance,relay --days 36500 --from 2026-01-01 --out "$K/test-dev-cert"
+  --addons hello,tuneglance,relay,tapeport,keyport --days 36500 --from 2026-01-01 --out "$K/test-dev-cert"
 echo "test-root.pub：$(cat "$K/test-root.pub")"

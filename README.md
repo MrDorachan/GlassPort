@@ -24,8 +24,15 @@ This is an unofficial app, not affiliated with Even Realities. Even Realities, E
 
 ## Install
 
-1. On your phone, download `GlassPort-(version).apk` from [Releases](https://github.com/MrDorachan/GlassPort/releases) and install it. The first time, Android asks you to allow “Install unknown apps”. Allow it for the app you downloaded with (such as your browser).
-2. Open GlassPort and follow the welcome guide to choose the Even Hub plugin apps you use. The add-ons they need are installed.
+1. On your phone, open the [latest GlassPort](https://github.com/MrDorachan/GlassPort/releases/latest) page.
+2. Under **Assets** at the bottom of the page, tap `GlassPort-(version).apk` to download it.
+3. If Chrome shows “File might be harmful”, tap **Download anyway**.
+4. Open the downloaded `GlassPort-(version).apk` (from the download notification, or from **Downloads** in your files app).
+5. If Android asks to allow “Install unknown apps”, tap **Settings**.
+6. Turn on **Allow from this source**. The app it applies to is the one shown (your browser, Download Manager, or your files app).
+7. Go back to the previous screen. If the install screen isn’t showing, open `GlassPort-(version).apk` again.
+8. Tap **Install**.
+9. Open GlassPort and follow the welcome guide to choose the Even Hub plugin apps you use. The add-ons they need are installed.
 
 See the [manual](docs/manual.md) for how to use each screen.
 
@@ -51,6 +58,28 @@ An add-on for showing the song that’s playing in the Even Hub plugin app Tune 
 
 - Permissions: Notification access (Android shows the song that’s playing only to apps with this permission) and App names (used to show the player app).
 - `/media` returns JSON in the same format as [TakeMotions Media Bridge](https://github.com/r-tkbyc/takemotions-media-bridge). Tune Glance also works with Media Bridge. TunePort is a modified version of Media Bridge’s code, so it has a different name.
+
+### TapePort
+
+An add-on for saving recordings made with the Even G2 microphone in the Even Hub plugin app Pocket Tape on this phone. It works on Android 10 or later. It saves the sound it receives from Pocket Tape as Opus files (24 kbps, about 11 MB per hour). You list, play, name, star (★) and delete recordings on Pocket Tape’s phone screen, and check storage, list and delete recordings on the TapePort screen in GlassPort. When GlassPort is linked with a PC in **Settings** → **PC link**, the PC receives the saved recordings.
+
+TapePort URLs work without GlassPort’s access key. They accept requests from plugin apps in the Even app (such as Pocket Tape; Origin `http://127.0.0.1:<port>` or `http://localhost:<port>`) and from apps on this phone other than browsers (requests with neither an Origin nor `Sec-Fetch-Site`).
+
+| URL | What it does |
+| --- | --- |
+| `GET http://127.0.0.1:8770/tapeport/status` | Whether it can record, whether it’s recording, the length so far, and free space on the phone |
+| `POST http://127.0.0.1:8770/tapeport/start` | Starts a new recording and returns its `id` (used as `<id>` in the URLs below) |
+| `POST http://127.0.0.1:8770/tapeport/audio?id=<id>` | Adds sound (16 kHz, 16-bit, mono) to a recording |
+| `POST http://127.0.0.1:8770/tapeport/stop?id=<id>` | Stops and saves a recording |
+| `GET http://127.0.0.1:8770/tapeport/list` | The recordings (date, length, size, name, ★, whether the PC has received it) and a record of recordings sent to the PC and removed from the phone |
+| `GET http://127.0.0.1:8770/tapeport/file?id=<id>` | The recording file (Ogg Opus). With `Range`, it returns up to 1 MB at a time (to play and seek, give this URL to an `<audio>` element). Without `Range`, it returns the whole file up to 8 MB |
+| `POST http://127.0.0.1:8770/tapeport/meta?id=<id>` | Changes a recording’s name and ★ |
+| `POST http://127.0.0.1:8770/tapeport/delete?id=<id>` | Deletes a recording from the phone |
+| `POST http://127.0.0.1:8770/tapeport/forget?id=<id>` | Removes a sent recording’s record from the list |
+
+- Permissions: A private folder for its files (to save recordings), Allowing apps to connect (to accept requests from the senders above without the access key), and PC link (to hand recordings to the PC).
+- A recording can be up to 12 hours long. When free space on the phone drops below 32 MB while recording, it saves the sound it has received and stops recording.
+- Recordings with ★ stay on the phone after the PC receives them. Recordings without ★ are removed from the phone as set in **Delete after the PC receives them** under **Settings** → **PC link**.
 
 ## Making your own add-on
 
@@ -168,7 +197,7 @@ Put `catalog.json` and the `.addon` file where the phone can read them, then ent
 | `GET /health` | Not needed | GlassPort’s version (`version`), the names of the URLs it serves (`modules`; `["media","device"]` with TunePort), and whether notification access is allowed (`mediaAccess`). Also returns the same fields as Media Bridge. `modules` lists only GlassPort itself and official add-ons |
 | `GET /addons` | Needed | The installed add-ons |
 
-- For `GET /addons` and requests other than GET, send the **Access key** from the Settings screen in the `X-Backend-Token` header.
+- For `GET /addons` and requests other than GET, send the **Access key** from the Settings screen in the `X-Backend-Token` header (for URLs of add-ons with the `own-auth` permission, the add-on decides; TapePort accepts them without the access key).
 - The debug build also loads add-ons signed with the key pair published for tests (`addon-signing/testkeys/`). Emulator tests are in `scripts/addon-test/`.
 
 </details>

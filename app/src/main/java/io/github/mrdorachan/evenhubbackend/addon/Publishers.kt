@@ -24,12 +24,18 @@ object DevOptions {
 
     /**
      * http で取りに行ってよいか。開発者向けオプションがオンのときの、同じ Wi‑Fi の中（プライベートの IPv4）の PC だけ
-     * （PC で `python -m http.server` を動かして試すため）。debug 版は、エミュレーターから見た PC（10.0.2.2）も。
+     * （PC で `python -m http.server` を動かして試すため）。debug 版と rc 版は、エミュレーターから見た PC（10.0.2.2）と、
+     * rc 版の検証用の一覧の場所（BuildTrust.catalogUrl）も。
      * 中身は署名で確かめるので、http でも書き換えられたものは入らない。
      */
+    /** 検証用の一覧の場所（http のときだけ。release と debug は null） */
+    private val testCatalogHost: String? by lazy {
+        runCatching { URL(BuildTrust.catalogUrl).takeIf { it.protocol == "http" }?.host }.getOrNull()
+    }
+
     fun httpAllowed(ctx: Context, url: URL): Boolean {
         if (url.protocol != "http") return false
-        if (BuildTrust.allowTestCatalog && url.host == "10.0.2.2") return true
+        if (BuildTrust.allowTestCatalog && (url.host == "10.0.2.2" || url.host == testCatalogHost)) return true
         if (!enabled(ctx)) return false
         if (!Regex("^\\d{1,3}(\\.\\d{1,3}){3}$").matches(url.host)) return false // 名前は引かない（IP の数字だけ）
         return try {
