@@ -81,6 +81,43 @@ TapePort の URL は、GlassPort のアクセスキーなしで使えます。�
 - 1 つの録音は 12 時間まで。録音中にスマホの空きが 32MB より少なくなったときは、受けた音までを保存して録音を止めます。
 - ★ を付けた録音は、PC が受け取ったあともスマホに残ります。★ の無い録音は、［設定］→［PC 連携］の「PC が受け取ったあとに消す時期」に従ってスマホから消えます。
 
+### KeyPort
+
+Even Hub のプラグインアプリが、認証が必要な Web API を、鍵を持たずに呼ぶためのアドオンです。呼ぶ Web API（登録 API：呼び出し名・表示名・URL・使える方法・認証）は、GlassPort の KeyPort の画面で登録するか、[GlassPort PC ブリッジ](#glassport-pc-ブリッジ) で作ってスマホに届けます。認証は、API キー（ヘッダーかクエリ。複数を組み合わせられる）、Bearer トークン、Basic 認証、クライアント証明書（mTLS）を使えます。
+
+プラグインアプリは、最初に KeyPort とつなぎ、受け取ったキーをヘッダー `X-Relay-Key` に付けて呼びます。
+
+1. アプリが `/keyport/_pair/start` を呼ぶと、6 桁の番号が返ります。アプリはこの番号を画面に出します。
+2. スマホの KeyPort に確認（アプリの表示名・番号・使う登録 API）が出ます。表示名はアプリが自分で名乗るものなので、番号がアプリの画面の番号と同じかを確かめてから［許可する］を押します。
+3. アプリが `/keyport/_pair/<ticket>` を読むと、キーが 1 回だけ返ります。
+
+| URL | 内容 |
+| --- | --- |
+| `GET http://127.0.0.1:8770/keyport/_pair/start?app=<表示名>&apis=<呼び出し名>,<呼び出し名>` | つなぐ求めを出す。`{"code", "ticket", "expiresIn"}` を返す（2 分有効） |
+| `GET http://127.0.0.1:8770/keyport/_pair/<ticket>` | 求めの状態（`pending`・`approved`・`denied`・`expired`）。許可されたら、キーと使ってよい登録 API を 1 回だけ返す |
+| `GET http://127.0.0.1:8770/keyport/_apis` | このアプリが使ってよい登録 API（呼び出し名・表示名・使える方法） |
+| `GET http://127.0.0.1:8770/keyport/<呼び出し名>/<パス>?<クエリ>` | 登録 API の URL の下を、認証を付けて読む。読んだ中身は登録 API ごとの時間だけ覚え、`?refresh=1` で取り直す |
+| `GET http://127.0.0.1:8770/keyport/<呼び出し名>/<パス>?_method=PUT&_body=<本文の base64url>` | 登録 API に PUT・POST・PATCH・DELETE で書く（登録 API の使える方法にあるものだけ）。本文の Content-Type は `_type`（既定 `application/json`）。本文は 6,000 文字まで |
+
+- 必要な権限：ネットワーク（登録 API を呼ぶ）、PC 連携（PC ブリッジから登録 API を受け取る）。
+- 使う登録 API を増やすときは、アプリがもう一度 `/keyport/_pair/start` を呼びます。許可は前のものに足され、キーは新しくなります。
+- 確認待ちは同時に 3 件までです。拒否した表示名は 1 分受け付けません。
+- つないだアプリは、KeyPort の一覧の「使うアプリ」から［接続を解除］できます。
+- 誤りは JSON の `error` で返ります：401 `key required`、403 `not allowed`、404 `unknown api`、405 `method not allowed`、414 `too long`、502 `upstream failed`（前に読んだ中身があれば 200 で返し、`X-Relay-Cache: stale` を付けます）。
+- ヘッダーを送れないアプリは、キーを `?_key=<キー>` で送れます。URL を記録する所（アプリのログ、ブラウザの履歴）にキーが残るので、できるだけヘッダーで送ります。
+- 登録 API（トークン・パスワード・API キーの値・証明書）は、Android キーストアの鍵（AES-GCM）で暗号化してスマホに保存します。アプリへの応答・画面・ログには出ません。つないだアプリのキーは SHA-256 だけを持ちます。
+- KeyPort が呼ぶのは、登録 API の https の URL の下だけです。パスの `.`・`..` は断り、リダイレクトはたどりません。アプリから渡すヘッダーとアプリに返すヘッダーは、登録 API ごとの一覧にあるものだけです。
+
+## GlassPort PC ブリッジ
+
+GlassPort PC ブリッジは、同じ Wi‑Fi のスマホの GlassPort と Windows の PC をつなぐアプリです。GlassPort の［設定］→［PC 連携］で、6 桁の番号で 1 回連携します。
+
+- **TapePort**：スマホに保存した録音を、PC のフォルダに取得します。スマホが同じ Wi‑Fi に入ると、自動で取得します。
+- **KeyPort**：PC で登録 API を作り、連携しているスマホの KeyPort に届けます。
+- **AI エージェントから使える**：録音の一覧・取得・音のファイル、スマホの状態、登録 API を、コマンドと REST API で扱えます。結果は JSON で返ります。
+
+[Releases](https://github.com/MrDorachan/GlassPort/releases) のタグ `pc-bridge-v1.0.0` にある `GlassPort-PC-Bridge-1.0.0-windows.zip` をダウンロードして展開し、`GlassPort PC Bridge.exe` を開きます。Node.js は zip に入っています。使い方は [pc-bridge/README.ja.md](pc-bridge/README.ja.md) にあります。
+
 ## 自分のアドオンを作る
 
 このリポジトリをクローンすると、自分に必要な機能をアドオンとして作り、自分の GlassPort に追加して使えます。アドオンは Android のライブラリとして作り、自分の秘密鍵で署名します。自分の GlassPort には、画面の「ほかの開発者のアドオン」としてインストールします。

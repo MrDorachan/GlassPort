@@ -23,3 +23,6 @@ local.properties
 
 # アドオンの署名の鍵（README の手順で作るもの）
 /keys/
+
+# KeyPort の試験の証明書（scripts/addon-test/keyport/pki.sh が作る）
+/scripts/addon-test/keyport/pki/

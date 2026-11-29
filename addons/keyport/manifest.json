@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "type": "addon-manifest",
+  "id": "keyport",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minBackend": "1.1.0",
+  "prefixes": ["/keyport"],
+  "entry": "io.github.mrdorachan.addon.keyport.KeyPortAddon",
+  "permissions": ["network", "pc"],
+  "name": { "en": "KeyPort", "ja": "KeyPort" },
+  "summary": { "en": "Lets plugin apps call web APIs that need authentication, without giving them the keys.", "ja": "認証が必要な Web API を、プラグインアプリが鍵を持たずに呼べるようにします。" }
+}

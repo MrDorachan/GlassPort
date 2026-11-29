@@ -81,6 +81,43 @@ TapePort URLs work without GlassPort’s access key. They accept requests from p
 - A recording can be up to 12 hours long. When free space on the phone drops below 32 MB while recording, it saves the sound it has received and stops recording.
 - Recordings with ★ stay on the phone after the PC receives them. Recordings without ★ are removed from the phone as set in **Delete after the PC receives them** under **Settings** → **PC link**.
 
+### KeyPort
+
+An add-on that lets Even Hub plugin apps call web APIs that need authentication, without holding the keys. Register the web APIs to call (registered APIs: name, display name, URL, allowed methods and authentication) on GlassPort's KeyPort screen, or create them in [GlassPort PC Bridge](#glassport-pc-bridge) and deliver them to the phone. Authentication can be API keys (header or query; several can be combined), a Bearer token, Basic auth, or a client certificate (mTLS).
+
+A plugin app first connects to KeyPort, then sends the key it received in the `X-Relay-Key` header.
+
+1. The app calls `/keyport/_pair/start`, which returns a 6-digit number. The app shows the number on its screen.
+2. KeyPort on the phone asks you (the app's display name, the number, and the registered APIs). Apps choose their own display name, so check that the number matches the one on the app's screen before you tap **Allow**.
+3. The app reads `/keyport/_pair/<ticket>`, which returns the key once.
+
+| URL | Details |
+| --- | --- |
+| `GET http://127.0.0.1:8770/keyport/_pair/start?app=<display name>&apis=<name>,<name>` | Ask to connect. Returns `{"code", "ticket", "expiresIn"}` (valid for 2 minutes) |
+| `GET http://127.0.0.1:8770/keyport/_pair/<ticket>` | The state of the request (`pending`, `approved`, `denied`, `expired`). Once allowed, returns the key and the registered APIs the app may use, once |
+| `GET http://127.0.0.1:8770/keyport/_apis` | The registered APIs this app may use (name, display name, allowed methods) |
+| `GET http://127.0.0.1:8770/keyport/<name>/<path>?<query>` | Read under the registered API's URL with its authentication. Responses are kept for each registered API's cache time; `?refresh=1` fetches again |
+| `GET http://127.0.0.1:8770/keyport/<name>/<path>?_method=PUT&_body=<base64url of the body>` | Write to the registered API with PUT, POST, PATCH or DELETE (only its allowed methods). The body's Content-Type is `_type` (default `application/json`). Bodies up to 6,000 characters |
+
+- Permissions: network (to call registered APIs) and PC link (to receive registered APIs from PC Bridge).
+- To use more registered APIs, the app calls `/keyport/_pair/start` again. The new APIs are added to what was allowed, and the app gets a new key.
+- Up to 3 requests can wait at a time. A display name you denied is refused for 1 minute.
+- You can disconnect an app from **App** in KeyPort's list.
+- Errors are JSON with `error`: 401 `key required`, 403 `not allowed`, 404 `unknown api`, 405 `method not allowed`, 414 `too long`, 502 `upstream failed` (if an earlier response is kept, it is returned with 200 and `X-Relay-Cache: stale`).
+- Apps that can't send headers can send the key as `?_key=<key>`. The key then stays wherever the URL is recorded (app logs, browser history), so use the header when you can.
+- Registered APIs (tokens, passwords, API key values and certificates) are encrypted with a key in the Android Keystore (AES-GCM) and stored on the phone. They never appear in responses to apps, on the screen, or in the log. For connected apps, KeyPort keeps only the SHA-256 of each key.
+- KeyPort calls only URLs under each registered API's https URL. It refuses `.` and `..` in paths and doesn't follow redirects. Only the headers listed for each registered API are passed from apps and returned to apps.
+
+## GlassPort PC Bridge
+
+GlassPort PC Bridge is an app that connects GlassPort on your phone with your Windows PC on the same Wi‑Fi. You link a phone once, with a 6-digit number, under **Settings** → **PC link** in GlassPort.
+
+- **TapePort**: Fetches the recordings saved on the phone into a folder on your PC. When the phone joins the same Wi‑Fi, it fetches them automatically.
+- **KeyPort**: Create registered APIs on the PC and deliver them to KeyPort on your linked phones.
+- **Works with AI agents**: List and fetch recordings, get the audio files, check the phone, and manage registered APIs with a command and a REST API. Results are JSON.
+
+Download `GlassPort-PC-Bridge-1.0.0-windows.zip` from the `pc-bridge-v1.0.0` tag in [Releases](https://github.com/MrDorachan/GlassPort/releases), extract it, and open `GlassPort PC Bridge.exe`. Node.js is included in the zip. See [pc-bridge/README.md](pc-bridge/README.md) for how to use it.
+
 ## Making your own add-on
 
 Clone this repository to build the features you need as add-ons and add them to your own GlassPort. Add-ons are Android libraries signed with your own private key. You install them in your GlassPort as **Add-ons from other developers**.

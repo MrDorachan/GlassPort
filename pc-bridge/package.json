@@ -1,0 +1,19 @@
+{
+  "name": "glassport-pc-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GlassPort PC Bridge: links the GlassPort app on your phone with this PC on the same Wi-Fi (TapePort recordings, KeyPort APIs).",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "pc-bridge": "pc-bridge.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node pc-bridge.mjs start",
+    "test": "bash test/run.sh"
+  },
+  "license": "MIT"
+}

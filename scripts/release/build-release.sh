@@ -11,9 +11,11 @@ K=${KEYS:?鍵のフォルダを KEYS で指定してください}
 S=addon-signing/cli/build/install/addon-sign/bin/addon-sign
 [ -f keystore.properties ] || { echo "keystore.properties がありません。先に scripts/release/make-keys.sh を動かしてください"; exit 1; }
 VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-# 公式のアドオン（catalog に載せるもの）。版が catalog/catalog.json と同じものは、上げ済みのものをそのまま使う（署名し直さない）
-ADDONS=${ADDONS:-"tuneglance tapeport"}
-OUT=build/release/$VER
+# 公式のアドオン（catalog に載せるもの）。版が catalog/catalog.json と同じものは、上げ済みのものをそのまま使う（署名し直さない）。
+# 一部だけを出すときは ADDONS="keyport" のように指定する。指定しなかったアドオンの一覧の行は、今の catalog.json のまま残す
+ADDONS=${ADDONS:-"tuneglance tapeport keyport"}
+# 出力先は始めに消して作り直す。前の回の物（上げる前の .addon など）を残したいときは RELEASE_OUT で別の場所にする
+OUT=${RELEASE_OUT:-build/release/$VER}
 REPO=MrDorachan/GlassPort
 
 echo "== ビルド（GlassPort $VER、アドオン：$ADDONS） =="
@@ -93,14 +95,20 @@ for i in ids:
         assert hashlib.sha256(d).hexdigest() == e["sha256"], f"{name} の SHA-256 が一覧と違う"
         rc_entries.append(dict(e, url=name))
     entries.append(e)
+# ADDONS に無い公式のアドオンは、今の一覧の行をそのまま残す（並びも今の一覧のまま。新しいものは後ろ）
+done = {e["id"] for e in entries}
+kept = [e for i, e in old.items() if i not in done]
+order = list(old) + [e["id"] for e in entries if e["id"] not in old]
+entries = sorted(entries + kept, key=lambda e: order.index(e["id"]))
 all_apps = [{"id": "tune-glance", "name": "Tune Glance",
          "summary": {"en": "Shows the song playing and its lyrics on Even G2.", "ja": "再生中の曲と歌詞を、Even G2 に表示するアプリです。"},
          "addons": ["tuneglance"]},
         {"id": "pocket-tape", "name": "Pocket Tape",
          "summary": {"en": "Records with the Even G2 microphone and saves the recordings on this phone.", "ja": "Even G2 のマイクで録音し、このスマホに保存するアプリです。"},
          "addons": ["tapeport"]}]
-# 載せるアドオン（ADDONS）がそろっているアプリだけを載せる
-apps = [a for a in all_apps if all(x in ids for x in a["addons"])]
+# 載せるアドオンがそろっているアプリだけを載せる
+listed = {e["id"] for e in entries}
+apps = [a for a in all_apps if all(x in listed for x in a["addons"])]
 def write(path, es):
     json.dump({"schema": 1, "addons": es, "apps": apps}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 write("catalog/catalog.json", entries)

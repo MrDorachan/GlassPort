@@ -3,6 +3,7 @@
 ## 次のバージョン
 
 - 公式のアドオンに TapePort（Even Hub のプラグインアプリ Pocket Tape の録音をこのスマホに保存する）を足しました。Pocket Tape は最初の案内で選べます。
+- 公式のアドオンに KeyPort（Even Hub のプラグインアプリが、認証が必要な Web API を鍵を持たずに呼ぶ）を足しました。呼ぶ Web API は KeyPort の画面で登録するか、GlassPort PC ブリッジから届けます。
 
 ## 1.1.0
 
