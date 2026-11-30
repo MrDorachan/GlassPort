@@ -9,12 +9,20 @@ import io.github.mrdorachan.evenhubbackend.addon.sdk.AddonItem
 import io.github.mrdorachan.evenhubbackend.addon.sdk.AddonItems
 import io.github.mrdorachan.evenhubbackend.addon.sdk.AddonRequest
 import io.github.mrdorachan.evenhubbackend.addon.sdk.AddonResponse
+import io.github.mrdorachan.evenhubbackend.addon.sdk.AddonSection
 import io.github.mrdorachan.evenhubbackend.addon.sdk.AddonStatus
 import io.github.mrdorachan.evenhubbackend.addon.sdk.FieldType
 import io.github.mrdorachan.evenhubbackend.addon.sdk.FormAction
 import io.github.mrdorachan.evenhubbackend.addon.sdk.FormField
 import io.github.mrdorachan.evenhubbackend.addon.sdk.FormResult
 import io.github.mrdorachan.evenhubbackend.addon.sdk.FormValues
+import io.github.mrdorachan.evenhubbackend.addon.sdk.SectionAction
+import io.github.mrdorachan.evenhubbackend.addon.sdk.SectionNotice
+import io.github.mrdorachan.evenhubbackend.addon.sdk.SectionRef
+import io.github.mrdorachan.evenhubbackend.addon.sdk.SectionRow
+import io.github.mrdorachan.evenhubbackend.addon.sdk.SectionValue
+import io.github.mrdorachan.evenhubbackend.addon.sdk.StatusKind
+import io.github.mrdorachan.evenhubbackend.addon.sdk.StatusTag
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
@@ -100,6 +108,8 @@ class KeyPortAddon : Addon {
         }
         body.optString("pcName").takeIf { it.isNotEmpty() }?.let { host.settings.putString(PC_NAME, it) }
         applyReceived(apis)
+        // 「PC ブリッジ」の面に出す、最後に受け取った時刻
+        host.settings.putString(PC_RECEIVED_AT, System.currentTimeMillis().toString())
         host.log("received ${apis.size} apis from the pc")
     }
 
@@ -426,6 +436,82 @@ class KeyPortAddon : Addon {
         if (askId.startsWith("pair:")) pairing.answer(askId.removePrefix("pair:"), allow)
     }
 
+    // ── 面（GlassPort が面に対応しているとき。対応していない本体には items() の一覧 1 つを出す） ──
+
+    private val hasSections get() = AddonFeatures.SECTIONS in runCatching { host.features }.getOrDefault(emptySet())
+    private val hasPc get() = AddonFeatures.PC in runCatching { host.features }.getOrDefault(emptySet())
+
+    override fun sections(): List<AddonSection>? {
+        if (!hasSections) return null
+        val all = apps.all()
+        val apiSection = AddonSection(
+            id = SEC_APIS,
+            title = tx.connections,
+            empty = tx.noConnections,
+            rows = store.all().map { c ->
+                val h = runCatching { URI(c.baseUrl).host }.getOrNull() ?: c.baseUrl
+                SectionRow(
+                    id = c.id,
+                    title = c.displayName,
+                    // 失敗の理由は、一覧では短い頭だけ（「失敗：」と括弧の中の細かい理由を除く）。全文は登録 API の画面の「最後の結果」
+                    lines = listOfNotNull(listOf(c.id, h, c.methods.joinToString("・")).joinToString(" · "), lastResult[c.id]?.let { tx.lastLine(shortReason(it)) }),
+                    badge = if (c.fromPc) tx.pcBadge else null,
+                    form = true,
+                    // 最後の呼び出しが失敗したときだけ（KeyPort が覚えているのは失敗の文だけで、時刻は覚えていない）
+                    status = if (lastResult.containsKey(c.id)) StatusTag(StatusKind.ERROR, tx.failedTag) else null,
+                    count = all.count { c.id in it.apis },
+                )
+            },
+            actions = listOf(SectionAction(ACT_ADD, tx.addConnection, form = true)),
+        )
+        val appSection = AddonSection(
+            id = SEC_APPS,
+            title = tx.secApps,
+            empty = tx.noApps,
+            rows = all.map { a ->
+                SectionRow(
+                    id = a.id,
+                    title = a.name,
+                    lines = listOfNotNull(tx.list(apiLabels(a)), if (a.lastUsed == 0L) tx.notUsedYet else null),
+                    time = a.lastUsed.takeIf { it > 0L },
+                    timeLabel = tx.usedLabel,
+                    actions = listOf(SectionAction(ACT_UNPAIR, tx.unpair, danger = true, confirm = tx.unpairConfirm(a.name))),
+                )
+            },
+        )
+        val pcSection = if (!hasPc) null else {
+            val linked = runCatching { host.pc.connected }.getOrDefault(false)
+            val at = host.settings.getString(PC_RECEIVED_AT)?.toLongOrNull()
+            AddonSection(
+                id = SEC_PC,
+                title = tx.setupRow,
+                // 本体の「PC 連携」の欄はアドオンから開けないので、場所を文で案内する（ボタンは付けない）
+                notices = if (linked) emptyList() else listOf(SectionNotice(StatusKind.WAITING, tx.pcNotLinked)),
+                values = listOf(
+                    if (at != null) SectionValue(tx.vLastReceived, time = at) else SectionValue(tx.vLastReceived, tx.notYet),
+                    SectionValue(tx.vReceivedApis, tx.countValue(store.all().count { it.fromPc })),
+                ),
+            )
+        }
+        return listOfNotNull(apiSection, appSection, pcSection)
+    }
+
+    override fun sectionForm(ref: SectionRef): AddonForm? {
+        if (ref.section != SEC_APIS) return null
+        val row = ref.row ?: return if (ref.action == ACT_ADD) form(null) else null
+        return if (store.get(row) != null) form(row) else null
+    }
+
+    override fun sectionSubmit(ref: SectionRef, actionId: String, values: FormValues): FormResult =
+        if (ref.section == SEC_APIS) submit(ref.row, actionId, values) else FormResult.Error("unsupported")
+
+    override fun sectionRun(ref: SectionRef): FormResult {
+        val row = ref.row
+        if (ref.section != SEC_APPS || ref.action != ACT_UNPAIR || row == null) return FormResult.Error("unsupported")
+        apps.remove(row)
+        return FormResult.Ok(tx.unpairedMsg)
+    }
+
     override fun items(): AddonItems = AddonItems(
         title = tx.listTitle(store.all().size),
         empty = tx.noConnections,
@@ -458,10 +544,22 @@ class KeyPortAddon : Addon {
             })
     }
 
+    /** 一覧の行に出す失敗の理由：頭の「失敗：」と、最初の括弧から後ろ（細かい理由・相手の英語の文）を除く */
+    private fun shortReason(s: String): String {
+        // 書き込みの失敗は「失敗（PUT 応答 401（…））」の形
+        val body = s.removePrefix(tx.failResult + "：").removePrefix(tx.failResult + "（")
+        return body.substringBefore('（').substringBefore(" (").trim().ifEmpty { body.take(40) }
+    }
+
+    /** 登録 API の画面のいちばん上の「最後の結果」（最後の呼び出しが失敗したときだけ。KeyPort が覚えている失敗の文） */
+    private fun lastField(c: Connection): FormField? =
+        lastResult[c.id]?.let { FormField("last", FieldType.INFO, tx.fLastResult, value = it) }
+
     /** KeyPort Setup から受け取った登録 API の画面（スマホでは直せないので、値と「使ってよいアプリ」だけ） */
     private fun pcApiForm(c: Connection) = AddonForm(
         title = c.displayName,
         fields = listOfNotNull(
+            lastField(c),
             FormField("from", FieldType.INFO, tx.fFrom, value = tx.fromPcValue(host.settings.getString(PC_NAME))),
             FormField("label", FieldType.INFO, tx.fLabel, value = c.displayName),
             FormField("id", FieldType.INFO, tx.fId, value = c.id),
@@ -511,7 +609,7 @@ class KeyPortAddon : Addon {
         }
         return AddonForm(
             title = if (c == null) tx.formNew else tx.formEdit,
-            fields = listOf(
+            fields = listOfNotNull(c?.let { lastField(it) }) + listOf(
                 FormField("s-dest", FieldType.SECTION, tx.secDest),
                 FormField("label", FieldType.TEXT, tx.fLabel, value = c?.label ?: ""),
                 FormField("id", FieldType.TEXT, tx.fId, value = c?.id ?: ""),
@@ -754,6 +852,16 @@ class KeyPortAddon : Addon {
 
         /** PC ブリッジの名前（host.settings。受け取った登録 API の画面に出す） */
         private const val PC_NAME = "pcName"
+
+        /** PC ブリッジから最後に受け取った時刻（host.settings、エポックからのミリ秒。「PC ブリッジ」の面に出す） */
+        private const val PC_RECEIVED_AT = "pcReceivedAt"
+
+        /** 面の id と、面のボタンの id */
+        private const val SEC_APIS = "apis"
+        private const val SEC_APPS = "apps"
+        private const val SEC_PC = "pc"
+        private const val ACT_ADD = "add"
+        private const val ACT_UNPAIR = "unpair"
 
         /** スマホの画面で入れられる API キー・付けるヘッダーの数 */
         private const val KEY_ROWS = 3

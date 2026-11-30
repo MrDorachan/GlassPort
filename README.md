@@ -102,7 +102,7 @@ A plugin app first connects to KeyPort, then sends the key it received in the `X
 - Permissions: network (to call registered APIs) and PC link (to receive registered APIs from PC Bridge).
 - To use more registered APIs, the app calls `/keyport/_pair/start` again. The new APIs are added to what was allowed, and the app gets a new key.
 - Up to 3 requests can wait at a time. A display name you denied is refused for 1 minute.
-- You can disconnect an app from **App** in KeyPort's list.
+- To disconnect an app, tap **Disconnect** next to it under **Connected apps** on KeyPort's screen.
 - Errors are JSON with `error`: 401 `key required`, 403 `not allowed`, 404 `unknown api`, 405 `method not allowed`, 414 `too long`, 502 `upstream failed` (if an earlier response is kept, it is returned with 200 and `X-Relay-Cache: stale`).
 - Apps that can't send headers can send the key as `?_key=<key>`. The key then stays wherever the URL is recorded (app logs, browser history), so use the header when you can.
 - Registered APIs (tokens, passwords, API key values and certificates) are encrypted with a key in the Android Keystore (AES-GCM) and stored on the phone. They never appear in responses to apps, on the screen, or in the log. For connected apps, KeyPort keeps only the SHA-256 of each key.

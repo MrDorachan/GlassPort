@@ -38,6 +38,8 @@ $ADB install -r -g app/build/outputs/apk/debug/app-debug.apk | tail -1
 TOKEN=0123456789abcdef0123456789abcdef
 $ADB shell am force-stop $PKG
 $ADB shell pm clear $PKG >/dev/null
+# 画面の文は日本語で確かめる（エミュレーターの言語が英語でも）
+$ADB shell cmd locale set-app-locales $PKG --locales ja-JP
 echo "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><boolean name=\"bridge_enabled\" value=\"true\" /><boolean name=\"setup_done\" value=\"true\" /><string name=\"token\">$TOKEN</string></map>" \
   | $ADB shell run-as $PKG sh -c "'mkdir -p shared_prefs && cat > shared_prefs/backend_prefs.xml'"
 INST=$(bash scripts/addon-test/push-addon.sh :addons:keyport addons/keyport)
@@ -243,9 +245,12 @@ check "応答（本文とヘッダー）にクエリの API キーが出ない" 
 check "記録（logcat）にクエリの API キーが出ない" '^0$' "$($ADB logcat -d | grep -cE 'qv-secret-123|qv-secret-456')"
 $ADB shell am start -n $PKG/.MainActivity >/dev/null; sleep 1
 tap "KeyPort"
-for i in 1 2 3 4 5 6; do $ADB shell input swipe 500 1500 500 500 200; done; sleep 1
+# 失敗した札（登録 API の面）が見えるまで下へ
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do uitext | grep -q "^失敗しました$" && break; $ADB shell input swipe 500 1500 500 900 300; sleep 1; done
 U=$(uitext | tr '\n' ' ')
-check "画面の最後の結果に、つながらなかったことが出る" '最後の結果：' "$U"
+check "画面の登録 API に、失敗した札が出る" '失敗しました' "$U"
+check "失敗した登録 API の行に、失敗の理由（短い頭）が出る" '最後の結果：[^ （]' "$U"
+check "一覧の失敗の理由に、相手の英語の文や括弧の細かい理由が出ない" '^0$' "$(printf '%s' "$U" | grep -cE '最後の結果：[^ ]*（|最後の結果：失敗')"
 check "画面にクエリの API キーが出ない" '^0$' "$(printf '%s' "$U" | grep -cE 'qv-secret-123|qv-secret-456')"
 $ADB exec-out screencap -p > $SHOTS/keyport-list.png
 
@@ -262,15 +267,15 @@ TA=$(body "$PR/start?app=AppA&apis=t1" | jq -r .ticket); T0=$(date +%s)
 body "$PR/start?app=AppB&apis=t1" >/dev/null; body "$PR/start?app=AppC&apis=t1" >/dev/null
 check "確認待ちは同時に 3 件まで（4 件目は 429）" '^HTTP/1.1 429' "$(req "$PR/start?app=AppD&apis=t1")"
 
-# ── 使うアプリの画面と、接続の解除 ──
+# ── つないだアプリの面と、接続の解除 ──
 $ADB shell am start -n $PKG/.MainActivity >/dev/null; sleep 1
 tap "KeyPort"
-for i in 1 2 3 4 5 6 7 8; do $ADB shell input swipe 500 1600 500 300 200; done; sleep 2
-check "一覧に使うアプリと登録 API が出る" '使うアプリ：Test app.*t1、答えを書き込む.*最後に使った日：[0-9]{4}-' "$(uitext | tr '\n' ' ')"
+# 「つないだアプリ」の面の［接続を解除］が見えるまで下へ
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do uitext | grep -q "^接続を解除$" && break; $ADB shell input swipe 500 1500 500 900 300; sleep 1; done
+check "つないだアプリの面に、アプリと登録 API と最後に使った時刻が出る" 'Test app.*t1、答えを書き込む.*最後に使った：' "$(uitext | tr '\n' ' ')"
 $ADB exec-out screencap -p > $SHOTS/keyport-apps.png
-tap "使うアプリ：Test app"
-tap "接続を解除"
-tap "接続を解除"
+tap "接続を解除"   # 行の右のボタン
+tap "接続を解除"   # 確かめの文のボタン
 check "接続を解除したら、そのキーは 401" '^HTTP/1.1 401' "$(kr "$R/t1/echo8")"
 
 left=$((T0 + 110 - $(date +%s))); [ $left -gt 0 ] && { echo "     （2 分近くまで待つ：あと $left 秒）"; sleep $left; }

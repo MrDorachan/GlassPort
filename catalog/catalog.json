@@ -56,11 +56,11 @@
         "en": "Lets plugin apps call web APIs that need authentication, without giving them the keys.",
         "ja": "認証が必要な Web API を、プラグインアプリが鍵を持たずに呼べるようにします。"
       },
-      "version": "1.0.0",
-      "versionCode": 1,
-      "url": "https://github.com/MrDorachan/GlassPort/releases/download/keyport-v1.0.0/keyport-1.0.0.addon",
-      "sha256": "d32e7564d41c22f83e0f85f8819592f64be54ee5921711717a4723bb6807251d",
-      "size": 63340,
+      "version": "1.1.0",
+      "versionCode": 3,
+      "url": "https://github.com/MrDorachan/GlassPort/releases/download/keyport-v1.1.0/keyport-1.1.0.addon",
+      "sha256": "36288f0b7c3ac74f8db9a50800d6320eeb28146515a1b5e1f9e583f039b36e2c",
+      "size": 66387,
       "developer": "mrdorachan",
       "permissions": [
         "network",

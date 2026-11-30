@@ -112,6 +112,23 @@ class Texts(val ja: Boolean) {
     )
     val unlinkedMsg = t("Unpaired.", "ペアリングを解除しました。")
     val pcMark = t("  [PC]", "　［PC］")
+
+    // ── 面（1.1.0 から） ──
+    val pcBadge = "PC"
+    val failedTag = t("Failed", "失敗しました")
+    val fLastResult = t("Last result", "最後の結果")
+    val secApps = t("Connected apps", "つないだアプリ")
+    val noApps = t("No connected apps yet.", "つないだアプリはまだありません。")
+    val usedLabel = t("Last used", "最後に使った")
+    val notUsedYet = t("Not used yet", "まだ使っていません")
+    val vLastReceived = t("Last received", "最後に受け取った")
+    val vReceivedApis = t("Registered APIs received", "受け取った登録 API")
+    fun countValue(n: Int) = t("$n", "$n 件")
+    val notYet = t("Not yet", "まだありません")
+    val pcNotLinked = t(
+        "Link with your PC to receive the registered APIs you create there. Link in GlassPort: Settings → PC link.",
+        "PC と連携すると、PC で作った登録 API が届きます。連携は GlassPort の［設定］→［PC 連携］で行います。",
+    )
     val fFrom = t("Received from", "受け取り元")
     fun fromPcValue(name: String?) = t("PC Bridge (${name ?: "PC"})", "PC ブリッジ（${name ?: "PC"}）")
     fun receivedMsg(n: Int) = t("Received ($n APIs).", "受け取りました（登録 API $n 件）。")
